@@ -1,0 +1,18 @@
+KOINESIS Windows integration review, 2026-12-05
+Inputs: main a02fb0051e022f55562ced9694d9ed566858df8d and windows-support bcd2cb7738444d881374006aa0b045402ad53b5a
+Environment: macOS 27.0.1 arm64, Apple Clang 21.0.0; PowerShell 7.7.0 portable macOS runtime.
+make all test: strict build; 11/11 test programs passed.
+make sanitize: all sanitizer builds and application scenarios passed.
+pwsh -NoProfile -File scripts/windows/build.ps1 test -CC clang: 11/11 passed on macOS.
+./koinesis --baselines --seed 42 --out <scratch>/baselines.csv: byte-identical to results/baselines.csv.
+./koinesis --inspect results/main_g20000/repro/populations/MN-s105.txt: byte-identical to committed inspection output.
+sh scripts/results_tables.sh: byte-identical to docs/results_tables.md.
+python3 scripts/paired_comparisons.py: byte-identical to results/main_g20000/paired_comparisons.txt.
+./koinesis --sweep --generations 120 --games 32 --log-every 20 --quiet --out-dir <scratch>: five output CSVs matched the committed pilot values except CPU timing.
+./koinesis --demo --topology mixed --train-noise 0.10 --seed 42 --generations 3000: exit 0; fresh output, not the full scientific experiment.
+make -n OS=Windows_NT all: selects gcc and koinesis.exe.
+Source dependency check: touching src/brain.c schedules 11 test executable rebuilds.
+
+Windows evidence: the four windows_*.txt logs were reviewed as branch records. No new native Windows run was made; PowerShell 5.1 and Windows leak checks remain unverified. Full Windows raw CSVs/populations are not committed.
+Cross-platform correction: 15 complete metric traces match; 16 final populations match; 744/840 metric rows match (timing excluded). MN-s103 contributes two differing rows at one generation.
+The primary macOS experimental CSVs/populations and the final report binaries are unchanged.

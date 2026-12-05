@@ -1,0 +1,17 @@
+Population results/main_g20000/repro/populations/RC-s105.txt
+            concept:  Rc* Rs  Rt  Gc  Gs* Gt  Bc  Bs  Bt*   (* = held-out)
+   agent 0 (group 0):   BA   BC   BC   AA   DB   AB   CA   DB   CB  
+   agent 1 (group 0):   CD   BA   CD   AA   AA   CA   AD   BA   CD  
+   agent 2 (group 0):   BD   BB   BC   DA   DB   DC   CD   DB   BC  
+   agent 3 (group 0):   CC   BA   BC   AC   BA   AC   AD   BA   AC  
+   agent 4 (group 1):   DB   BB   DC   AB   AB   AB   AB   BB   CC  
+   agent 5 (group 1):   AA   BC   BA   AD   BB   DD   AA   BB   DA  
+   agent 6 (group 1):   AA   DB   DC   AC   CB   AB   AA   CA   AA  
+   agent 7 (group 1):   BC   BC   DC   CC   CD   DC   AA   DA   DA  
+   message agreement: all pairs 0.11 | within groups 0.19 | between groups 0.05
+   attribute-slot alignment (proxy, 0..1): 0.57 | distinct messages per agent: 6.1 of 9
+   held-out messages identical to a training-concept message (same agent): 0.625
+   held-out accuracy (clean channel, within-group pairs) by target message:
+      colliding:     0.344 over 7560 games
+      non-colliding: 0.317 over 4536 games
+csv,results/main_g20000/repro/populations/RC-s105.txt,0.625000,0.343651,7560,0.317460,4536,6.125000,0.571554,0.185185

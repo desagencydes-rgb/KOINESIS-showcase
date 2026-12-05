@@ -1,0 +1,17 @@
+# mingw32-make sanitize CC=clang - 2026-12-05T19:14Z - clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4) - Microsoft Windows [version 10.0.26300.9974]
+# commit 5062e6c + the Windows-support changes committed with this log
+== asan+ubsan test_rng
+== asan+ubsan test_data
+== asan+ubsan test_partner
+== asan+ubsan test_game
+== asan+ubsan test_brain
+== asan+ubsan test_evolution
+== asan+ubsan test_evolution_isolated
+== asan+ubsan test_generation
+== asan+ubsan test_experiment
+== asan+ubsan test_metrics
+== asan+ubsan test_pipeline
+SANITIZER BUILDS AND RUNS CLEAN
+exit=0
+== sanitizer reports in program output (expect none)
+none

@@ -1,0 +1,250 @@
+# make sanitize — 2026-12-04T01:54Z
+== asan+ubsan test_rng
+== asan+ubsan test_data
+== asan+ubsan test_partner
+== asan+ubsan test_game
+== asan+ubsan test_brain
+== asan+ubsan test_evolution
+== asan+ubsan test_evolution_isolated
+== asan+ubsan test_generation
+== asan+ubsan test_experiment
+== asan+ubsan test_metrics
+== asan+ubsan test_pipeline
+SANITIZER BUILDS AND RUNS CLEAN
+--- build/san_baselines.log
+Baselines (exact expected accuracy over exhaustive evaluation sets)
+baseline                   set           p=0   p=0.10
+oracle_handwired           train      1.0000   0.9159
+oracle_handwired           seen       1.0000   0.9125
+oracle_handwired           heldout    1.0000   0.9125
+zero_genome_ties           train      0.3333   0.3333
+zero_genome_ties           seen       0.3333   0.3333
+zero_genome_ties           heldout    0.3333   0.3333
+untrained_gen0             train      0.3363   0.3356
+untrained_gen0             seen       0.3297   0.3295
+untrained_gen0             heldout    0.3414   0.3413
+random_listener            train      0.3322   (same)
+random_listener            seen       0.3332   (same)
+random_listener            heldout    0.3336   (same)
+--- build/san_brain.log
+T03 zero-weight sender/receiver passed
+NN-01 sender genome offsets passed
+NN-01 receiver genome offsets passed
+Invalid neural inputs rejected
+T04 finite, deterministic, order-independent scores passed
+T08 oracle solved 1512/1512 clean episodes
+All brain tests passed!
+--- build/san_data.log
+Test 1 passed: 6 training, 3 held-out
+Test 2 passed: One-hot encoding correct
+Test 3 passed: Invalid concept rejected
+
+All GAME-01 tests passed!
+Test 4 passed: Training episodes valid
+Test 5 passed: Target positions reasonably balanced
+Test 6 passed: Held-out episodes valid
+Test 7 passed: ALL split episodes valid
+Test 8 passed: Invalid arguments rejected
+Test 9 passed: Episode generation is reproducible
+
+All GAME-02 tests passed!
+--- build/san_demo.log
+==============================================================
+ KOINESIS - evolving a shared code between 8 neural agents
+==============================================================
+Condition MC: mixed (any other agent) partners, training channel noise 0.00, seed 42
+Budget: 20 generations, 8 games per role per candidate, (1+2) mutation ES
+
+1) World: 9 concepts = 3 colours x 3 shapes
+   red     circle   :HELD-OUT  square   :train     triangle :train   
+   green   circle   :train     square   :HELD-OUT  triangle :train   
+   blue    circle   :train     square   :train     triangle :HELD-OUT
+   Held-out concepts are never a target or a candidate during evolution.
+
+2) Agents: 8 genomes x 381 floats. Sender 6->12->8 picks 2 symbols from {A,B,C,D};
+   receiver 14->12->1 scores each of 3 candidates. No meanings are hard-coded.
+
+3) Engine sanity check: a HAND-WIRED oracle genome (not learned) scores
+   1.000 on held-out games over a clean channel, 0.912 at noise 0.10.
+
+4) Generation 0 (random genomes): messages each agent sends per concept
+            concept:  Rc* Rs  Rt  Gc  Gs* Gt  Bc  Bs  Bt*   (* = held-out)
+   agent 0 (group 0):   DC   CA   AC   DA   DA   DC   DB   DA   AC  
+   agent 1 (group 0):   AC   AC   AC   AC   AB   AC   AB   AB   AC  
+   agent 2 (group 0):   DA   CD   CC   DA   CD   CC   DA   CD   CD  
+   agent 3 (group 0):   CA   BC   BA   DD   DD   BD   CD   BC   BD  
+   agent 4 (group 1):   AA   CB   DC   DA   CB   DC   BA   CB   CB  
+   agent 5 (group 1):   DA   DC   DC   DA   DC   DC   AA   DA   AA  
+   agent 6 (group 1):   DD   DD   DD   DC   DC   DD   DD   BD   BD  
+   agent 7 (group 1):   AB   DB   AB   CB   CB   AB   AB   CB   AB  
+   message agreement: all pairs 0.08 | within groups 0.08 | between groups 0.07
+   attribute-slot alignment (proxy, 0..1): 0.33 | distinct messages per agent: 3.8 of 9
+
+5) Evolution (accuracy of within-group pairs, clean channel; chance = 0.333)
+   gen      0  train [#######.............] 0.344   held-out [#######.............] 0.338      0.0 s
+   gen      2  train [#######.............] 0.349   held-out [#######.............] 0.340      0.0 s
+   gen      4  train [#######.............] 0.353   held-out [#######.............] 0.350      0.0 s
+   gen      6  train [#######.............] 0.348   held-out [#######.............] 0.360      0.0 s
+   gen      8  train [#######.............] 0.345   held-out [#######.............] 0.358      0.0 s
+   gen     10  train [#######.............] 0.345   held-out [#######.............] 0.358      0.0 s
+   gen     12  train [#######.............] 0.342   held-out [#######.............] 0.351      0.0 s
+   gen     14  train [#######.............] 0.342   held-out [#######.............] 0.351      0.0 s
+   gen     16  train [#######.............] 0.338   held-out [#######.............] 0.345      0.0 s
+   gen     18  train [#######.............] 0.338   held-out [#######.............] 0.345      0.0 s
+   gen     20  train [#######.............] 0.341   held-out [#######.............] 0.347      0.0 s
+
+6) Final generation: messages each agent sends per concept
+            concept:  Rc* Rs  Rt  Gc  Gs* Gt  Bc  Bs  Bt*   (* = held-out)
+   agent 0 (group 0):   DC   CA   AC   DA   DA   DC   DC   DA   AC  
+   agent 1 (group 0):   AC   AC   AC   AC   AC   AC   AB   AB   AC  
+   agent 2 (group 0):   DA   CD   CC   DA   CD   CC   DA   CD   CD  
+   agent 3 (group 0):   CA   BC   BA   DD   DD   BD   CD   BC   BD  
+   agent 4 (group 1):   AA   CB   DC   DA   CB   DC   BA   CB   CB  
+   agent 5 (group 1):   DA   DC   DC   DA   DC   DC   AA   DA   DA  
+   agent 6 (group 1):   DD   DD   DD   DC   DC   DD   AD   AD   AD  
+   agent 7 (group 1):   AB   CB   AB   CB   CB   AB   AB   CB   AB  
+   message agreement: all pairs 0.08 | within groups 0.09 | between groups 0.06
+   attribute-slot alignment (proxy, 0..1): 0.34 | distinct messages per agent: 3.5 of 9
+
+7) Sample games (noise 0.10 channel; demo RNG separate from training)
+   agent 0 sees "green triangle" -> says DC -> agent 2 hears DC
+      candidate 0: green triangle   score  +0.195  <- chosen
+      candidate 1: red triangle     score  +0.037
+      candidate 2: green circle     score  +0.188
+      result: CORRECT
+   agent 1 sees "blue square" -> says AB -> agent 2 hears AB
+      candidate 0: blue circle      score  +0.096
+      candidate 1: blue square      score  +0.393  <- chosen
+      candidate 2: green square     score  +0.368
+      result: CORRECT
+   agent 4 sees "green triangle" -> says DC -> agent 7 hears DC
+      candidate 0: blue square      score  -0.360  <- chosen
+      candidate 1: green circle     score  -0.830
+      candidate 2: green triangle   score  -1.005
+      result: wrong
+   --- held-out targets (never seen during evolution) ---
+   agent 6 sees "green square" (HELD-OUT) -> says DC -> channel noise -> agent 5 hears CD
+      candidate 0: red square       score  -1.201
+      candidate 1: blue square      score  -1.022  <- chosen
+      candidate 2: green square     score  -1.288
+      result: wrong
+   agent 4 sees "red circle" (HELD-OUT) -> says AA -> channel noise -> agent 5 hears BA
+      candidate 0: red circle       score  -0.301  <- chosen
+      candidate 1: green square     score  -0.836
+      candidate 2: green circle     score  -0.316
+      result: CORRECT
+   agent 6 sees "blue triangle" (HELD-OUT) -> says AD -> agent 7 hears AD
+      candidate 0: green circle     score  -0.305
+      candidate 1: blue triangle    score  +0.121  <- chosen
+      candidate 2: blue circle      score  +0.118
+      result: CORRECT
+
+8) Measured result for this one run (exhaustive evaluation sets)
+                           gen 0     final(clean)  final(noise 0.10)
+   train-target games      0.344      0.341         0.339
+   seen targets, 9 cands   0.337      0.336         0.334
+   HELD-OUT targets        0.338      0.347         0.347
+   held-out, all pairs     0.341      0.345         0.345
+   (within-group pairs unless stated; chance = 0.333; training CPU 0.0 s)
+   One run is a demonstration, not evidence: see results/ for the 20-run sweep.
+--- build/san_evolution.log
+Genome copy tests passed!
+Zero-rate mutation test passed!
+Full-rate mutation bounds test passed!
+Boundary mutation test passed!
+--- build/san_evolution_isolated.log
+Initialization passed.
+Copy passed.
+Zero-rate mutation passed.
+Full-rate mutation passed.
+Both clamping boundaries passed.
+Selection passed.
+Fitness calculation passed.
+Candidate evaluation passed.
+Partner eligibility passed.
+Evaluation-case preparation passed.
+All isolated tests passed!
+--- build/san_experiment.log
+Generation count and stream continuity passed.
+Repeatability passed.
+Zero-generation run passed.
+Failure handling passed.
+Invalid inputs passed.
+CSV header, column order, escaping and missing metric passed.
+CSV invalid-input tests passed.
+Four-condition, five-seed schedule passed.
+Schedule invalid-input tests passed.
+Interaction calculation tests passed.
+All training-loop tests passed!
+--- build/san_game.log
+Test 1 passed: p=0 preserves message
+Test 2 passed: p=1 changes both symbols
+Test 3 passed: Invalid probabilities rejected
+Test 4 passed: Invalid symbols rejected
+Test 5 passed: Invalid pointers rejected
+Test 6 passed: Noise rates approximately 10%
+Test 7 passed: Invalid inputs preserve state
+Test 8 passed: Noise is reproducible
+
+All GAME-03 tests passed!
+--- build/san_generation.log
+Generation fairness, winners and repeatability passed.
+Parent tie preference passed.
+Invalid game preserves population.
+Episode failure preserves population.
+Public wrapper passed.
+All generation tests passed!
+--- build/san_inspect.log
+Population build/san_pop.txt
+            concept:  Rc* Rs  Rt  Gc  Gs* Gt  Bc  Bs  Bt*   (* = held-out)
+   agent 0 (group 0):   CA   CC   CC   DA   CA   CA   AD   CD   AD  
+   agent 1 (group 0):   AC   AB   AB   AC   AB   AC   BC   AB   AB  
+   agent 2 (group 0):   AD   AD   AA   AD   AD   AD   CB   CA   CA  
+   agent 3 (group 0):   BC   BC   BC   BC   CC   BB   BC   CC   BC  
+   agent 4 (group 1):   DD   CC   CD   DD   CC   CA   CB   CB   CB  
+   agent 5 (group 1):   CA   CA   DA   DA   DA   DA   CA   DA   DA  
+   agent 6 (group 1):   AC   AC   AA   BC   BC   CA   AD   AB   AA  
+   agent 7 (group 1):   BC   DC   DA   BC   CC   BA   BC   CC   BC  
+   message agreement: all pairs 0.10 | within groups 0.05 | between groups 0.13
+   attribute-slot alignment (proxy, 0..1): 0.37 | distinct messages per agent: 4.1 of 9
+   held-out messages identical to a training-concept message (same agent): 1.000
+   held-out accuracy (clean channel, within-group pairs) by target message:
+      colliding:     0.292 over 12096 games
+csv,build/san_pop.txt,1.000000,0.291667,12096,nan,0,4.125000,0.369031,0.046296
+--- build/san_metrics.log
+Eval sets: sizes 360/1008/504, distinct, balanced, split-respecting
+Baselines: oracle clean = 1.0, zero-genome = 1/3 exactly, random listener = 0.3328
+Clean exact accuracy matches nm_play_game on 56448 games
+  pair 0->1  exact=0.9125  monte-carlo=0.9126
+  pair 2->3  exact=0.3263  monte-carlo=0.3265
+  pair 4->6  exact=0.2322  monte-carlo=0.2319
+Noisy exact accuracy matches Monte-Carlo; oracle at p=0.1 = 0.9125
+Alignment: compositional=1, swapped=1, collapsed=0, holistic=0.369; agreement toys pass
+Held-out collision rate: 0 compositional, 1 collapsed, 1/24 single collision
+All metrics tests passed!
+--- build/san_partner.log
+Test 1 passed: Restricted topology
+Test 2 passed: Mixed topology
+Test 3 passed: Invalid arguments preserve state
+Test 4 passed: Partner selection reasonably uniform
+Test 5 passed: Restricted partners reasonably uniform
+Test 6 passed: Partner selection reproducible
+
+All partner selection tests passed!
+--- build/san_pipeline.log
+Population save/load round-trips exactly; malformed files rejected
+T10/T11: logging and evaluation leave the training trajectory unchanged
+T10: identical seed reproduces CSV metrics; different seed differs
+T11: 200000 training episodes contain no held-out concept
+T09: budgets matched; seed pairs identical initial populations across conditions
+Invalid run specs rejected; config hash stable and seed-sensitive
+All pipeline tests passed!
+--- build/san_rng.log
+Seed and known-output tests passed.
+Repeatability passed.
+Uniform draws passed.
+Invalid-input handling passed.
+Bounded ranges passed.
+Bound-one behavior passed.
+Rejection sampling passed.
+All RNG tests passed!

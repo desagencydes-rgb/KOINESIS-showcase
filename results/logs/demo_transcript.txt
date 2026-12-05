@@ -1,0 +1,111 @@
+$ ./koinesis --demo --topology mixed --train-noise 0.10 --seed 42 --generations 20000
+# recorded 2026-12-04T01:36Z, commit 574b22a, Darwin arm64
+==============================================================
+ KOINESIS - evolving a shared code between 8 neural agents
+==============================================================
+Condition MN: mixed (any other agent) partners, training channel noise 0.10, seed 42
+Budget: 20000 generations, 64 games per role per candidate, (1+2) mutation ES
+
+1) World: 9 concepts = 3 colours x 3 shapes
+   red     circle   :HELD-OUT  square   :train     triangle :train   
+   green   circle   :train     square   :HELD-OUT  triangle :train   
+   blue    circle   :train     square   :train     triangle :HELD-OUT
+   Held-out concepts are never a target or a candidate during evolution.
+
+2) Agents: 8 genomes x 381 floats. Sender 6->12->8 picks 2 symbols from {A,B,C,D};
+   receiver 14->12->1 scores each of 3 candidates. No meanings are hard-coded.
+
+3) Engine sanity check: a HAND-WIRED oracle genome (not learned) scores
+   1.000 on held-out games over a clean channel, 0.912 at noise 0.10.
+
+4) Generation 0 (random genomes): messages each agent sends per concept
+            concept:  Rc* Rs  Rt  Gc  Gs* Gt  Bc  Bs  Bt*   (* = held-out)
+   agent 0 (group 0):   DC   CA   AC   DA   DA   DC   DB   DA   AC  
+   agent 1 (group 0):   AC   AC   AC   AC   AB   AC   AB   AB   AC  
+   agent 2 (group 0):   DA   CD   CC   DA   CD   CC   DA   CD   CD  
+   agent 3 (group 0):   CA   BC   BA   DD   DD   BD   CD   BC   BD  
+   agent 4 (group 1):   AA   CB   DC   DA   CB   DC   BA   CB   CB  
+   agent 5 (group 1):   DA   DC   DC   DA   DC   DC   AA   DA   AA  
+   agent 6 (group 1):   DD   DD   DD   DC   DC   DD   DD   BD   BD  
+   agent 7 (group 1):   AB   DB   AB   CB   CB   AB   AB   CB   AB  
+   message agreement: all pairs 0.08 | within groups 0.08 | between groups 0.07
+   attribute-slot alignment (proxy, 0..1): 0.33 | distinct messages per agent: 3.8 of 9
+
+5) Evolution (accuracy of within-group pairs, clean channel; chance = 0.333)
+   gen      0  train [#######.............] 0.344   held-out [#######.............] 0.338      0.0 s
+   gen   1000  train [#########...........] 0.426   held-out [#######.............] 0.349      2.8 s
+   gen   2000  train [##########..........] 0.494   held-out [#########...........] 0.434      5.7 s
+   gen   3000  train [############........] 0.593   held-out [#######.............] 0.361      8.5 s
+   gen   4000  train [##############......] 0.678   held-out [#######.............] 0.339     11.2 s
+   gen   5000  train [##############......] 0.681   held-out [#########...........] 0.451     13.8 s
+   gen   6000  train [###############.....] 0.753   held-out [#########...........] 0.434     16.4 s
+   gen   7000  train [###############.....] 0.754   held-out [#######.............] 0.341     19.0 s
+   gen   8000  train [###############.....] 0.773   held-out [#######.............] 0.362     21.5 s
+   gen   9000  train [################....] 0.791   held-out [#######.............] 0.328     24.0 s
+   gen  10000  train [################....] 0.804   held-out [######..............] 0.281     26.4 s
+   gen  11000  train [###############.....] 0.765   held-out [######..............] 0.318     28.9 s
+   gen  12000  train [###############.....] 0.769   held-out [######..............] 0.284     31.3 s
+   gen  13000  train [################....] 0.787   held-out [######..............] 0.322     33.6 s
+   gen  14000  train [#################...] 0.829   held-out [######..............] 0.283     36.0 s
+   gen  15000  train [################....] 0.808   held-out [######..............] 0.320     38.4 s
+   gen  16000  train [################....] 0.816   held-out [#######.............] 0.350     40.7 s
+   gen  17000  train [################....] 0.810   held-out [######..............] 0.304     43.1 s
+   gen  18000  train [################....] 0.792   held-out [######..............] 0.310     45.4 s
+   gen  19000  train [#################...] 0.851   held-out [######..............] 0.310     47.7 s
+   gen  20000  train [#################...] 0.856   held-out [######..............] 0.323     50.0 s
+
+6) Final generation: messages each agent sends per concept
+            concept:  Rc* Rs  Rt  Gc  Gs* Gt  Bc  Bs  Bt*   (* = held-out)
+   agent 0 (group 0):   DB   DB   DB   AC   CB   CB   BD   CD   BD  
+   agent 1 (group 0):   CC   AD   CB   DC   AD   AB   CD   CD   AB  
+   agent 2 (group 0):   CC   DA   CA   AC   AC   AB   CC   CD   CC  
+   agent 3 (group 0):   BC   DC   BB   DC   DA   BB   BC   AD   BB  
+   agent 4 (group 1):   BB   DA   BB   AC   AC   AB   BC   BD   BA  
+   agent 5 (group 1):   BB   DA   BB   DC   DA   AB   BC   BA   AB  
+   agent 6 (group 1):   BA   BD   BB   AC   AC   AB   BA   BA   DB  
+   agent 7 (group 1):   AA   DB   BB   DC   DB   AB   CC   BA   BB  
+   message agreement: all pairs 0.23 | within groups 0.26 | between groups 0.22
+   attribute-slot alignment (proxy, 0..1): 0.55 | distinct messages per agent: 6.0 of 9
+
+7) Sample games (noise 0.10 channel; demo RNG separate from training)
+   agent 0 sees "green triangle" -> says CB -> agent 2 hears CB
+      candidate 0: green triangle   score  -0.950  <- chosen
+      candidate 1: red triangle     score  -2.251
+      candidate 2: green circle     score  -4.721
+      result: CORRECT
+   agent 1 sees "blue square" -> says CD -> agent 2 hears CD
+      candidate 0: blue circle      score  +5.010
+      candidate 1: blue square      score  +6.039  <- chosen
+      candidate 2: green square     score  +5.324
+      result: CORRECT
+   agent 4 sees "green triangle" -> says AB -> agent 7 hears AB
+      candidate 0: blue square      score  -7.095
+      candidate 1: green circle     score  -5.668
+      candidate 2: green triangle   score  -5.092  <- chosen
+      result: CORRECT
+   --- held-out targets (never seen during evolution) ---
+   agent 6 sees "green square" (HELD-OUT) -> says AC -> channel noise -> agent 5 hears DD
+      candidate 0: red square       score  -0.346  <- chosen
+      candidate 1: blue square      score  -0.752
+      candidate 2: green square     score  -0.812
+      result: wrong
+   agent 4 sees "red circle" (HELD-OUT) -> says BB -> channel noise -> agent 5 hears AB
+      candidate 0: red circle       score  +2.739
+      candidate 1: green square     score  +3.464  <- chosen
+      candidate 2: green circle     score  -2.469
+      result: wrong
+   agent 6 sees "blue triangle" (HELD-OUT) -> says DB -> agent 7 hears DB
+      candidate 0: green circle     score  -6.856
+      candidate 1: blue triangle    score  -3.486  <- chosen
+      candidate 2: blue circle      score  -4.250
+      result: CORRECT
+
+8) Measured result for this one run (exhaustive evaluation sets)
+                           gen 0     final(clean)  final(noise 0.10)
+   train-target games      0.344      0.856         0.772
+   seen targets, 9 cands   0.337      0.792         0.720
+   HELD-OUT targets        0.338      0.323         0.326
+   held-out, all pairs     0.341      0.338         0.340
+   (within-group pairs unless stated; chance = 0.333; training CPU 50.0 s)
+   One run is a demonstration, not evidence: see results/ for the 20-run sweep.
+# exit code 0

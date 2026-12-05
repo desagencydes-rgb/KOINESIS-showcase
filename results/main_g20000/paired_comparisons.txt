@@ -1,0 +1,15 @@
+# paired sign counts, final generation, clean test channel, source results/main_g20000/summary.csv
+MC > RC on agree_all: 5/5 seeds
+MN > RN on agree_all: 4/5 seeds
+MC > RC on agree_between: 5/5 seeds
+MN > RN on agree_between: 5/5 seeds
+MC > RC on seen_all: 5/5 seeds
+MN > RN on seen_all: 5/5 seeds
+RC > MC on seen_within: 5/5 seeds
+RN > MN on seen_within: 5/5 seeds
+RN > RC on seen_within: 3/5 seeds
+MN > MC on seen_within: 0/5 seeds
+RC: unseen_within > 1/3 in 4/5 seeds
+RN: unseen_within > 1/3 in 3/5 seeds
+MC: unseen_within > 1/3 in 3/5 seeds
+MN: unseen_within > 1/3 in 4/5 seeds

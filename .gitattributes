@@ -1,0 +1,5 @@
+# Keep LF line endings in every checkout, including Windows with
+# core.autocrlf=true. The committed CSVs, logs and scripts are compared byte
+# for byte (results/MANIFEST_SHA256.txt, scripts/reproduce_and_inspect.sh),
+# and sh rejects scripts with CRLF line endings.
+* text=auto eol=lf

@@ -1,0 +1,24 @@
+Sweep: 4 conditions x 5 seeds, 20000 generations, 64 games/role, init scale 0.5 -> results/main_g20000/
+  RC-s101  gen  20000  train 0.892  seen 0.790  held-out 0.442  (52.0 s cpu)
+  RC-s102  gen  20000  train 0.924  seen 0.834  held-out 0.333  (53.6 s cpu)
+  RC-s103  gen  20000  train 0.873  seen 0.787  held-out 0.375  (51.8 s cpu)
+  RC-s104  gen  20000  train 0.875  seen 0.797  held-out 0.351  (50.6 s cpu)
+  RC-s105  gen  20000  train 0.887  seen 0.795  held-out 0.334  (51.1 s cpu)
+  RN-s101  gen  20000  train 0.944  seen 0.904  held-out 0.320  (50.5 s cpu)
+  RN-s102  gen  20000  train 0.875  seen 0.773  held-out 0.378  (49.8 s cpu)
+  RN-s103  gen  20000  train 0.926  seen 0.839  held-out 0.358  (50.1 s cpu)
+  RN-s104  gen  20000  train 0.844  seen 0.787  held-out 0.325  (49.6 s cpu)
+  RN-s105  gen  20000  train 0.884  seen 0.814  held-out 0.380  (50.2 s cpu)
+  MC-s101  gen  20000  train 0.834  seen 0.765  held-out 0.298  (51.8 s cpu)
+  MC-s102  gen  20000  train 0.819  seen 0.741  held-out 0.385  (52.2 s cpu)
+  MC-s103  gen  20000  train 0.878  seen 0.783  held-out 0.418  (52.7 s cpu)
+  MC-s104  gen  20000  train 0.819  seen 0.743  held-out 0.428  (51.3 s cpu)
+  MC-s105  gen  20000  train 0.824  seen 0.793  held-out 0.315  (52.3 s cpu)
+  MN-s101  gen  20000  train 0.804  seen 0.747  held-out 0.339  (49.1 s cpu)
+  MN-s102  gen  20000  train 0.698  seen 0.659  held-out 0.286  (49.9 s cpu)
+  MN-s103  gen  20000  train 0.794  seen 0.701  held-out 0.370  (49.5 s cpu)
+  MN-s104  gen  20000  train 0.797  seen 0.695  held-out 0.406  (49.3 s cpu)
+  MN-s105  gen  20000  train 0.845  seen 0.713  held-out 0.467  (49.8 s cpu)
+Sweep complete.
+./koinesis --sweep --generations 20000 --games 64 --log-every 1000 --out-dir   1017.73s user 5.33s system 99% cpu 17:07.19 total
+exit=0

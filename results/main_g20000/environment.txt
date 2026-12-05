@@ -1,0 +1,14 @@
+Build provenance for this result set
+  binary source:   commit e5ac5e7 (src/ identical in all later commits except additive
+                   diagnostics in eb43993; training and metric code unchanged)
+  build command:   make  ->  cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 -Iinclude src/*.c -lm
+  compiler:        Apple clang version 21.0.0 (clang-2100.3.34.2)
+  platform:        Apple M1 Pro, macOS 27.0.1, arm64
+  run date:        2026-12-04
+Reproduction:
+  - results/main_g20000/repro: 20 independent re-runs with the eb43993 binary,
+    840/840 metric rows identical (reproduction_check.txt)
+  - results/logs/clean_rebuild_log.txt: fresh clone at c883aff regenerated
+    results/protocol_default_g120 and results/baselines.csv identically and
+    re-ran MN-s105 with identical rows
+  - CPU-time columns (elapsed_ms / train_cpu_ms) are not expected to reproduce.

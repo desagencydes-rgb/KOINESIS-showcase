@@ -1,0 +1,13 @@
+# Integration review on macOS arm64, 2026-12-05; not a Windows execution.
+== asan+ubsan test_rng
+== asan+ubsan test_data
+== asan+ubsan test_partner
+== asan+ubsan test_game
+== asan+ubsan test_brain
+== asan+ubsan test_evolution
+== asan+ubsan test_evolution_isolated
+== asan+ubsan test_generation
+== asan+ubsan test_experiment
+== asan+ubsan test_metrics
+== asan+ubsan test_pipeline
+SANITIZER BUILDS AND RUNS CLEAN

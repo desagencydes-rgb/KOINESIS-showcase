@@ -1,0 +1,27 @@
+# Clean-clone validation 2026-12-04T01:50Z
+# commit c883aff0f18757324e569cfc0e0807d91ee87099 on Darwin arm64, Apple clang version 21.0.0 (clang-2100.3.34.2)
+== git status (should be empty)
+== directive build
+OK (0 warnings with -Werror)
+== directive smoke
+exit=0 rows=4
+== make
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2  -Iinclude src/rng.c src/data.c src/game.c src/brain.c src/evolution.c src/experiment.c src/metrics.c src/pipeline.c src/demo.c src/cli.c -lm -o koinesis
+== make test
+ALL 11 TEST PROGRAMS PASSED
+== make smoke
+exit=0
+== make baselines (diff vs committed)
+IDENTICAL to committed results/baselines.csv
+== make pilot-default (diff vs committed, excluding CPU-time columns)
+  runs.csv IDENTICAL
+  detail.csv IDENTICAL
+  summary.csv IDENTICAL
+  conditions.csv IDENTICAL
+  interaction.csv IDENTICAL
+== one main-sweep run re-executed (MN-s105) vs committed detail.csv
+  IDENTICAL (42 rows)
+== inspect
+csv,results/main_g20000/repro/populations/MN-s105.txt,0.875000,0.488662,10584,0.313492,1512,5.625000,0.433324,0.277778
+== help/version
+koinesis 1.0.0-integration

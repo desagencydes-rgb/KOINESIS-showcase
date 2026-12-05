@@ -1,0 +1,109 @@
+# make test — 2026-12-04T01:53Z — Apple clang version 21.0.0 (clang-2100.3.34.2) — Darwin arm64
+# source tree = commit 5bb4058 + Makefile sanitize-target change committed with this log
+== build/test_rng
+Seed and known-output tests passed.
+Repeatability passed.
+Uniform draws passed.
+Invalid-input handling passed.
+Bounded ranges passed.
+Bound-one behavior passed.
+Rejection sampling passed.
+All RNG tests passed!
+== build/test_data
+Test 1 passed: 6 training, 3 held-out
+Test 2 passed: One-hot encoding correct
+Test 3 passed: Invalid concept rejected
+
+All GAME-01 tests passed!
+Test 4 passed: Training episodes valid
+Test 5 passed: Target positions reasonably balanced
+Test 6 passed: Held-out episodes valid
+Test 7 passed: ALL split episodes valid
+Test 8 passed: Invalid arguments rejected
+Test 9 passed: Episode generation is reproducible
+
+All GAME-02 tests passed!
+== build/test_partner
+Test 1 passed: Restricted topology
+Test 2 passed: Mixed topology
+Test 3 passed: Invalid arguments preserve state
+Test 4 passed: Partner selection reasonably uniform
+Test 5 passed: Restricted partners reasonably uniform
+Test 6 passed: Partner selection reproducible
+
+All partner selection tests passed!
+== build/test_game
+Test 1 passed: p=0 preserves message
+Test 2 passed: p=1 changes both symbols
+Test 3 passed: Invalid probabilities rejected
+Test 4 passed: Invalid symbols rejected
+Test 5 passed: Invalid pointers rejected
+Test 6 passed: Noise rates approximately 10%
+Test 7 passed: Invalid inputs preserve state
+Test 8 passed: Noise is reproducible
+
+All GAME-03 tests passed!
+== build/test_brain
+T03 zero-weight sender/receiver passed
+NN-01 sender genome offsets passed
+NN-01 receiver genome offsets passed
+Invalid neural inputs rejected
+T04 finite, deterministic, order-independent scores passed
+T08 oracle solved 1512/1512 clean episodes
+All brain tests passed!
+== build/test_evolution
+Genome copy tests passed!
+Zero-rate mutation test passed!
+Full-rate mutation bounds test passed!
+Boundary mutation test passed!
+== build/test_evolution_isolated
+Initialization passed.
+Copy passed.
+Zero-rate mutation passed.
+Full-rate mutation passed.
+Both clamping boundaries passed.
+Selection passed.
+Fitness calculation passed.
+Candidate evaluation passed.
+Partner eligibility passed.
+Evaluation-case preparation passed.
+All isolated tests passed!
+== build/test_generation
+Generation fairness, winners and repeatability passed.
+Parent tie preference passed.
+Invalid game preserves population.
+Episode failure preserves population.
+Public wrapper passed.
+All generation tests passed!
+== build/test_experiment
+Generation count and stream continuity passed.
+Repeatability passed.
+Zero-generation run passed.
+Failure handling passed.
+Invalid inputs passed.
+CSV header, column order, escaping and missing metric passed.
+CSV invalid-input tests passed.
+Four-condition, five-seed schedule passed.
+Schedule invalid-input tests passed.
+Interaction calculation tests passed.
+All training-loop tests passed!
+== build/test_metrics
+Eval sets: sizes 360/1008/504, distinct, balanced, split-respecting
+Baselines: oracle clean = 1.0, zero-genome = 1/3 exactly, random listener = 0.3328
+Clean exact accuracy matches nm_play_game on 56448 games
+  pair 0->1  exact=0.9125  monte-carlo=0.9126
+  pair 2->3  exact=0.3263  monte-carlo=0.3265
+  pair 4->6  exact=0.2322  monte-carlo=0.2319
+Noisy exact accuracy matches Monte-Carlo; oracle at p=0.1 = 0.9125
+Alignment: compositional=1, swapped=1, collapsed=0, holistic=0.369; agreement toys pass
+Held-out collision rate: 0 compositional, 1 collapsed, 1/24 single collision
+All metrics tests passed!
+== build/test_pipeline
+Population save/load round-trips exactly; malformed files rejected
+T10/T11: logging and evaluation leave the training trajectory unchanged
+T10: identical seed reproduces CSV metrics; different seed differs
+T11: 200000 training episodes contain no held-out concept
+T09: budgets matched; seed pairs identical initial populations across conditions
+Invalid run specs rejected; config hash stable and seed-sensitive
+All pipeline tests passed!
+ALL 11 TEST PROGRAMS PASSED

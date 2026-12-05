@@ -1,0 +1,65 @@
+# Windows validation 2026-12-05T19:14Z
+# commit 5062e6c + the Windows-support changes committed with this log
+# Microsoft Windows [version 10.0.26300.9974], MSYS_NT-10.0-26300 x86_64 (Git for Windows sh), Smart App Control off
+# gcc: gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+# clang: clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)
+== git status (Windows-support changes only)
+ M Makefile
+ M scripts/benchmark.sh
+ M scripts/manifest_hashes.sh
+ M scripts/paired_comparisons.py
+ M src/cli.c
+ M src/pipeline.c
+?? .gitattributes
+?? results/logs/windows_validation_log.txt
+?? scripts/windows/
+== directive build (gcc, as in README)
+OK (0 warnings with -Werror)
+== directive smoke
+exit=0 rows=4 CR-bytes=0
+== mingw32-make clean && mingw32-make (no EXE= or CC= needed)
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2  -Iinclude src/rng.c src/data.c src/game.c src/brain.c src/evolution.c src/experiment.c src/metrics.c src/pipeline.c src/demo.c src/cli.c -lm -o koinesis.exe
+== mingw32-make test
+ALL 11 TEST PROGRAMS PASSED
+exit=0
+== mingw32-make sanitize CC=clang (llvm-mingw: ASan + UBSan; no LeakSanitizer on Windows)
+SANITIZER BUILDS AND RUNS CLEAN
+exit=0
+none
+== mingw32-make smoke
+exit=0
+== mingw32-make baselines (diff vs committed macOS file)
+results/baselines.csv: IDENTICAL to committed macOS file (22 lines; timing column 0 ignored)
+== mingw32-make pilot-default (diff vs committed macOS files, CPU-time column ignored)
+results/protocol_default_g120/runs.csv: DIFFERS
+2,5c2,5
+< "RC-s101",101,restricted,0,0,0,0.34513888888888888,0.34449404761904762,0.31448412698412698,0.031746031746031744,0.064814814814814811,0.0069444444444444441,0.35800709553384946,,"8c54a6e4de8939b6"
+< "RC-s101",101,restricted,0,0.100000001,0,0.34268209873084632,0.34151014105172872,0.31881393304237504,0.031746031746031744,0.064814814814814811,0.0069444444444444441,0.35800709553384946,,"8c54a6e4de8939b6"
+< "RC-s101",101,restricted,0,0,20,0.36319444444444443,0.34871031746031744,0.34523809523809523,0.071428571428571425,0.083333333333333329,0.0625,0.37698904670798583,,"8c54a6e4de8939b6"
+< "RC-s101",101,restricted,0,0.100000001,20,0.35696604929505699,0.34456983018831577,0.34553847002117238,0.071428571428571425,0.083333333333333329,0.0625,0.37698904670798583,,"8c54a6e4de8939b6"
+---
+  (follow-up check, scripted: the sweep rerun to build/ and compared column by column)
+  runs.csv: IDENTICAL except column 13 (attribute_slot_alignment) and the timing column
+  column 13 differs in 246 of 280 rows; largest absolute difference 2.22e-16 (about 1 ULP; libm log() rounding, DECISIONS D-20)
+results/protocol_default_g120/detail.csv: IDENTICAL to committed macOS file (281 lines; timing column 23 ignored)
+results/protocol_default_g120/summary.csv: IDENTICAL to committed macOS file (41 lines; timing column 23 ignored)
+results/protocol_default_g120/conditions.csv: IDENTICAL to committed macOS file (89 lines; timing column 0 ignored)
+results/protocol_default_g120/interaction.csv: IDENTICAL to committed macOS file (21 lines; timing column 0 ignored)
+== one main-sweep run (RN-s101, 20000 generations) vs committed macOS re-run
+exit=0 wall=207 s, train_cpu_ms=201062.500
+detail_RN-s101.csv: IDENTICAL (43 lines, CPU column ignored)
+population RN-s101.txt: IDENTICAL (36993 bytes)
+== --inspect on all 20 committed macOS populations vs committed macOS output
+20 inspected, 0 differ
+CR bytes in Windows inspect output: 0
+== scripts/results_tables.sh vs committed docs/results_tables.md
+IDENTICAL
+== demo (short) and CLI error handling
+demo exit=0 (98 lines)
+unknown option exit=2 (expect 2)
+--train-noise 2 exit=2 (expect 2)
+--sweep without --out-dir exit=2 (expect 2)
+== help/version
+koinesis 1.0.0-integration
+== python scripts/paired_comparisons.py (Python 3.15.2, run later the same day) vs committed macOS file
+IDENTICAL (results/main_g20000/paired_comparisons.txt, 0 CR bytes)

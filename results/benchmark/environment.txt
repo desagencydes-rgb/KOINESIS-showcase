@@ -1,0 +1,5 @@
+machine: Darwin arm64
+Apple M1 Pro
+27.0.1
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+build: make (-std=c11 -O2)

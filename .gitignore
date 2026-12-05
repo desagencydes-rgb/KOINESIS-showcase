@@ -1,0 +1,7 @@
+*.o
+*.exe
+src/output/
+build/
+/koinesis
+smoke.csv
+*.dSYM/
