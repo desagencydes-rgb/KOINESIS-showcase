@@ -18,7 +18,7 @@
 | 12 | Why no generalisation? | 71% of held-out messages reuse a training message, *but* novel messages are decoded no better (0.352 vs 0.371). Both sender and receiver fail to extrapolate. This is a post-hoc diagnostic. | `docs/RESULTS.md` §5, demo section 6 |
 | 13 | Complexity and performance | O(G·N·(K+1)·E·P); measured ms per generation against E | `docs/ALGORITHMS.md` |
 | 14 | Limitations | Budget, n = 5, diagonal split, single platform | `docs/RESULTS.md` §6 |
-| 15 | Team contributions | Module responsibilities and Git collaboration | `docs/ARCHITECTURE.md` |
+| 15 | Contributions | Per-module authorship from git | `docs/ARCHITECTURE.md` |
 
 ## B. Live demonstration
 
@@ -68,12 +68,11 @@ A pre-recorded, genuine transcript of the full command is in `results/logs/demo_
 | Does alignment prove compositionality? | No. It is a 9-sample NMI proxy with a floor of about 0.3–0.4 for random lexicons. We report it next to accuracy, and we observe no held-out generalisation. |
 | Is Δ significant? | We make no claim. With n = 5 we report the mean, SD, range and sign consistency. |
 | What is the complexity? | O(G·N·(K+1)·E·P) time and O(NP + E) memory. The measured cost per generation is linear in E (`docs/ALGORITHMS.md`). |
-| What did each member build? | See `docs/ARCHITECTURE.md` for module responsibilities recorded during development. |
-| Does it run on Windows? | The committed Windows 11 Git Bash logs record a successful MinGW-w64 build, 11 passing tests and clean llvm-mingw sanitizer checks. 15 complete metric traces and 16 final populations match macOS; 744 of 840 metric rows match (CPU timing excluded). Four runs have different final populations; MN-s103 also has two differing evaluation rows at generation 6,000. Native PowerShell execution still needs independent verification. |
-| Then is it reproducible? | Yes on the same platform and build: same seed, same bytes, checked on both macOS and Windows. Across CPU architectures and C libraries, bit-identity is not promised (NFR-04), and we measured how far it holds. |
+| What did each member build? | See `docs/ARCHITECTURE.md` (ownership table from `git log`). |
+| Does it run on Windows? | Aya built it on Windows with GCC and `-Werror` after adding strict-C11 `const` casts to `demo.c` and `pipeline.c` (PR #1), and a smoke run and the pipeline tests passed. The experiments themselves were run only on macOS. |
 
 ### Team members should each be able to explain
 
 - **Aya:** SplitMix64 and rejection sampling; why parent and offspring see identical cases and noise states; the synchronous update; the CSV writer; the interaction formula.
 - **Hiba:** the split; episode sampling without held-out leakage; the noise channel (p=1 changes both symbols); partner sampling under each topology.
-- **Technical Lead:** the genome offsets; forward passes; the tie rules; exact noisy evaluation; the pipeline, and why logging cannot perturb training; the budget decision; the results and their limitations.
+- **Rayane:** the genome offsets; forward passes; the tie rules; exact noisy evaluation; the pipeline, and why logging cannot perturb training; the budget decision; the results and their limitations.

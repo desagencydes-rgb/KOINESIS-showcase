@@ -1,5 +1,5 @@
-# Clean-clone validation 2026-12-04T01:50Z
-# commit c883aff0f18757324e569cfc0e0807d91ee87099 on Darwin arm64, Apple clang version 21.0.0 (clang-2100.3.34.2)
+# Clean-clone validation 2026-12-05T15:44Z
+# commit ceada105992217eb16c6ccfa7f7cf89af3624ee7 on Darwin arm64, Apple clang version 21.0.0 (clang-2100.3.34.2)
 == git status (should be empty)
 == directive build
 OK (0 warnings with -Werror)
@@ -14,14 +14,15 @@ exit=0
 == make baselines (diff vs committed)
 IDENTICAL to committed results/baselines.csv
 == make pilot-default (diff vs committed, excluding CPU-time columns)
-  runs.csv IDENTICAL
-  detail.csv IDENTICAL
-  summary.csv IDENTICAL
-  conditions.csv IDENTICAL
-  interaction.csv IDENTICAL
+  runs.csv IDENTICAL (280 rows)
+  detail.csv IDENTICAL (280 rows)
+  summary.csv IDENTICAL (40 rows)
+  conditions.csv IDENTICAL (88 rows)
+  interaction.csv IDENTICAL (20 rows)
 == one main-sweep run re-executed (MN-s105) vs committed detail.csv
   IDENTICAL (42 rows)
 == inspect
 csv,results/main_g20000/repro/populations/MN-s105.txt,0.875000,0.488662,10584,0.313492,1512,5.625000,0.433324,0.277778
 == help/version
 koinesis 1.0.0-integration
+# Later commits on main change only documentation, logs and the hash manifest (no src/, include/, tests/, Makefile or scripts/ changes).

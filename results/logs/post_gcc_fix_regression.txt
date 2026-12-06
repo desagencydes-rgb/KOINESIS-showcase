@@ -1,0 +1,8 @@
+# Regression check after Aya's GCC-compatibility casts (PRs #1, #2) — 2026-12-05T15:38Z — commit 5062e6c
+# Purpose: confirm the explicit const-array casts in demo.c, pipeline.c and test_metrics.c changed no behaviour.
+1. ./koinesis --baselines  vs  results/baselines.txt
+   identical
+2. Full demo (MN, seed 42, 20000 gen)  vs  previous transcript (recorded at 574b22a)
+   identical apart from the header line and CPU-time column
+3. ./koinesis --topology mixed --train-noise 0.10 --seed 105 --out mn105.csv  vs  MN-s105 rows of results/main_g20000/runs.csv
+   all 42 rows identical in every column except elapsed_ms (CPU time)

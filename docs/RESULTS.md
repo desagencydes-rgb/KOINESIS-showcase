@@ -92,7 +92,7 @@ About 71% of held-out messages are copies of a training-concept message. However
 3. **Diagonal held-out split.** It is one specific partition, and it tests only three combinations. It is a limited proxy for compositional generalisation.
 4. **Inductive bias.** The receiver scores each candidate with a shared MLP. Nothing in the architecture or the fitness function pushes toward factorised (slot = attribute) codes. Prior work suggests such biases matter (see the technical baseline's references). This is a plausible reason for the null, not a tested one.
 5. **Alignment proxy.** It is estimated from 9 points and has a floor of about 0.34. It is not proof of compositionality.
-6. **Platform scope.** The primary CSV results are from Apple M1 Pro and Apple Clang. The Windows reproduction log reports that 15 complete metric traces and 16 final populations match macOS; 744 of 840 metric rows match (CPU timing excluded). Four runs have different final populations; MN-s103 also has two differing evaluation rows at generation 6,000. The reported condition-level conclusions are unchanged. Floating-point sensitivity is a plausible explanation, not an isolated cause. CPU times are machine-specific; Linux GCC was not tested (DECISIONS D-20; `docs/TESTING.md`).
+6. **Single platform.** All measurements come from Apple M1 Pro and Apple Clang. The same runs on GCC or Windows may differ numerically (NFR-04); only a Windows/GCC build, smoke run and pipeline tests were reported by a teammate (PR #1).
 7. **Exploratory analyses.** The noise-related familiar-accuracy pattern (§4) and the collision diagnostic (§5) were not preregistered and must be labelled as exploratory.
 
 ## 7. Summary of hypotheses

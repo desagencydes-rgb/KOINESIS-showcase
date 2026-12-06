@@ -1,5 +1,17 @@
-# make test — 2026-12-04T01:53Z — Apple clang version 21.0.0 (clang-2100.3.34.2) — Darwin arm64
-# source tree = commit 5bb4058 + Makefile sanitize-target change committed with this log
+# make test — 2026-12-05T15:35Z — Apple clang version 21.0.0 (clang-2100.3.34.2) — Darwin arm64
+# source tree = commit 5062e6c (main, includes Aya's GCC-compat casts from PRs #1 and #2)
+mkdir -p build
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_rng.c src/rng.c -lm -o build/test_rng
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_data.c src/data.c src/rng.c -lm -o build/test_data
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_partner.c src/data.c src/rng.c -lm -o build/test_partner
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_game.c src/rng.c src/data.c src/game.c src/brain.c -lm -o build/test_game
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_brain.c src/rng.c src/data.c src/game.c src/brain.c -lm -o build/test_brain
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_evolution.c src/evolution.c src/rng.c src/data.c src/game.c src/brain.c -lm -o build/test_evolution
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_evolution_isolated.c -lm -o build/test_evolution_isolated
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_generation.c src/evolution.c src/rng.c -lm -o build/test_generation
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_experiment.c src/experiment.c src/rng.c -lm -o build/test_experiment
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_metrics.c src/metrics.c src/rng.c src/data.c src/game.c src/brain.c -lm -o build/test_metrics
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g  -Iinclude tests/test_pipeline.c src/pipeline.c src/experiment.c src/metrics.c src/evolution.c src/rng.c src/data.c src/game.c src/brain.c -lm -o build/test_pipeline
 == build/test_rng
 Seed and known-output tests passed.
 Repeatability passed.
@@ -107,3 +119,4 @@ T09: budgets matched; seed pairs identical initial populations across conditions
 Invalid run specs rejected; config hash stable and seed-sensitive
 All pipeline tests passed!
 ALL 11 TEST PROGRAMS PASSED
+# exit 0

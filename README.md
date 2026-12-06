@@ -1,16 +1,51 @@
-# KOINESIS
+<div align="center">
 
-KOINESIS (formerly NEUROMORPH) is a C11 research simulation. It studies how communication conventions emerge in a small population of neuro-evolving agents.
+<img src="assets/readme/hero.svg" width="100%" alt="KOINESIS: eight evolving neural agents orbit a rotating sphere and trade two-symbol messages. A C11 research simulation of emergent communication.">
 
-**Research question.** How does population mixing interact with communication noise to affect shared conventions, and generalisation to unseen concepts, in populations of evolving neural agents?
+<br>
 
-Eight agents play a referential game.
+<a href="#the-question"><b>The question</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#one-round-of-the-game"><b>The game</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#the-world-and-the-design"><b>The design</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#what-happened"><b>Results</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#quick-start"><b>Quick start</b></a>
+
+<br>
+
+<img src="assets/readme/stats.svg" width="100%" alt="8 agents, 9 concepts, 381 floats per genome, 20,000 generations, 20 runs, 840 of 840 metric rows reproduced bit-identically.">
+
+</div>
+
+<br>
+
+## The question
+
+> **How does population mixing interact with communication noise to affect shared conventions, and generalisation to unseen concepts, in populations of evolving neural agents?**
+
+KOINESIS (formerly NEUROMORPH) is a C11 research simulation. It studies how communication conventions emerge in a small population of neuro-evolving agents. Eight agents play a referential game. Agents are trained only by mutation and selection, with no backpropagation.
+
+**Interactive version.** Open [`site/index.html`](site/index.html) in a browser (it works straight from a clone, no server needed). It runs the 20 evolved populations live through a JavaScript port of `brain.c`, `game.c` and `metrics.c`: pick two agents and a concept, turn up the channel noise, and watch the real networks fire. `node site/verify.mjs` checks the port against `summary.csv` for all 20 runs.
+
+New to the project? Start with [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md): a guided tour of running it, the code and the results. Results, including negative ones, are in [`docs/RESULTS.md`](docs/RESULTS.md).
+
+<br>
+
+## One round of the game
+
+<img src="assets/readme/game.svg" width="100%" alt="Animated replay of two real games from the recorded demo. Round 1: agent 0 sees a green triangle, says CB, agent 2 hears CB and correctly picks the green triangle. Round 2: agent 6 sees the held-out green square, says AC, channel noise turns it into DD, and agent 5 wrongly picks the red square.">
 
 - A **sender** network sees a concept (colour × shape) and emits two symbols from {A, B, C, D}.
 - The message may be corrupted by channel noise.
 - A **receiver** network scores three candidate concepts and picks one.
 
-Agents are trained only by mutation and selection, with no backpropagation. Three of the nine concepts are held out and never appear during training; they are used to test generalisation. Four conditions cross **partner topology** with **training noise**:
+Both rounds above are replayed from [`results/logs/demo_transcript.txt`](results/logs/demo_transcript.txt): one familiar concept that arrives intact, and one held-out concept that the channel corrupts.
+
+<br>
+
+## The world and the design
+
+<p align="center">
+  <img src="assets/readme/world.svg" width="49%" alt="A 3 by 3 board of colour by shape concepts rotating in 3D. The diagonal concepts red circle, green square and blue triangle are held out.">
+  <img src="assets/readme/conditions.svg" width="49%" alt="The 2 by 2 design: restricted or mixed partners, crossed with training noise 0.00 or 0.10, with all-pairs message agreement for each condition.">
+</p>
+
+Three of the nine concepts are held out and never appear during training; they are used to test generalisation. Four conditions cross **partner topology** with **training noise**:
 
 | Code | Partners | Training noise |
 |---|---|---|
@@ -19,19 +54,33 @@ Agents are trained only by mutation and selection, with no backpropagation. Thre
 | MC | mixed: any other agent | 0.00 |
 | MN | mixed | 0.10 |
 
-**Headline results (20 runs, `docs/RESULTS.md`).** Agents learn the familiar concepts: within-group training accuracy is 0.79–0.90 per condition. Mixing partners raises population-wide agreement in 9 of 10 paired comparisons. Held-out accuracy stays near chance (0.35–0.37) in every condition, so the hypothesised mixing × noise interaction (Δ ≈ +0.02 ± 0.12) could not be detected. The preregistered 120-generation budget learned nothing.
+<br>
 
-Results, including negative ones, are in [`docs/RESULTS.md`](docs/RESULTS.md). The academic report is being revised and is not included in this showcase snapshot. See [report status](docs/REPORT.md).
+## What happened
 
-This showcase contains a source snapshot with a new Git history. Historical commit identifiers in the technical records refer to the original development history, which is not included here.
+<img src="assets/readme/results.svg" width="100%" alt="Learning curves from the 20-run sweep. Within-group training accuracy rises to between 0.79 and 0.90 in every condition. Held-out accuracy stays near chance, one third, in every condition. Interaction delta is plus 0.02 plus or minus 0.12.">
 
-## Requirements
+**Headline results (20 runs, [`docs/RESULTS.md`](docs/RESULTS.md)).** Agents learn the familiar concepts: within-group training accuracy is 0.79–0.90 per condition. Mixing partners raises population-wide agreement in every paired seed. Held-out accuracy stays near chance (0.35–0.37) in every condition, so the hypothesised mixing × noise interaction (Δ ≈ +0.02 ± 0.12) could not be detected. The preregistered 120-generation budget learned nothing.
 
-- A C11 compiler: Clang (macOS, Xcode Command Line Tools) or GCC (Linux, or MinGW-w64 on Windows; see [Windows](#windows)).
-- The C standard library and `libm`. There are no other dependencies: no ML libraries, no network access.
+<br>
+
+## Watch it learn
+
+<img src="assets/readme/terminal.svg" width="100%" alt="Terminal replay of the recorded demo run: training accuracy climbs from 0.344 to 0.856 over 20,000 generations while held-out accuracy ends at 0.323, near chance.">
+
+The replay above is the recorded `make demo` run (condition MN, seed 42). One run is a demonstration, not evidence: the 20-run sweep is in [`results/`](results/). A narrated overview video is in [`video/koinesis_overview.mp4`](video/koinesis_overview.mp4).
+
+<br>
+
+## Quick start
+
+### Requirements
+
+- A C11 compiler: Clang (macOS, Xcode Command Line Tools) or GCC (Linux, or MinGW-w64 on Windows).
+- The C standard library and `libm`. There are no other dependencies: no ML libraries or network access.
 - `make` is optional. Every target has a one-line compiler equivalent below.
 
-## Build
+### Build
 
 ```bash
 make
@@ -45,9 +94,15 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/*.c -lm -o koinesis
 
 Add `-O2` for experiment speed: the Makefile does this, and runs are about 4× slower without it.
 
-On Windows, see [Windows](#windows) below.
+**Windows (GCC/MinGW-w64; build reported by Aya, see Limitations):**
 
-## Test
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude src/*.c -lm -o koinesis.exe
+```
+
+Or `mingw32-make EXE=.exe`. Use `koinesis.exe` in place of `./koinesis` in the commands below. Create output folders with `mkdir results\main_g20000`.
+
+### Test
 
 ```bash
 make test
@@ -65,47 +120,7 @@ This runs every test, a training run, the demo, the baselines and a small sweep 
 leaks --atExit -- ./koinesis --generations 30 --quiet
 ```
 
-## Windows
-
-Verified on Windows 11 (x86-64) with MinGW-w64 GCC 16.2 (WinLibs, UCRT) and, for the sanitizers, Clang 23 from llvm-mingw: see `results/logs/windows_*.txt` and `docs/TESTING.md`. The committed Git Bash logs record 11 passing test programs and clean sanitizer runs. The reproduction log reports that 15 complete metric traces and 16 final populations match macOS; 744 of 840 metric rows match (CPU timing excluded). Four runs have different final populations; MN-s103 also has two differing evaluation rows at generation 6,000. The observed differences are consistent with floating-point sensitivity; the exact cause was not isolated. These are recorded branch results, not a fresh Windows run during merge review. Native PowerShell execution remains to be independently verified (see `docs/TESTING.md`).
-
-**Install a compiler** (once), then open a new terminal:
-
-```powershell
-winget install --id BrechtSanders.WinLibs.POSIX.UCRT -e
-winget install --id MartinStorsjo.LLVM-MinGW.UCRT -e   # only for the sanitizer target
-```
-
-**From PowerShell** (no `make` or POSIX shell needed), `scripts\windows\build.ps1` runs the same targets as the Makefile, reading the source and test lists from it:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\windows\build.ps1            # build koinesis.exe
-powershell -ExecutionPolicy Bypass -File scripts\windows\build.ps1 test
-powershell -ExecutionPolicy Bypass -File scripts\windows\build.ps1 sanitize -CC clang
-powershell -ExecutionPolicy Bypass -File scripts\windows\build.ps1 experiments
-```
-
-Targets: `all test sanitize smoke baselines pilot-default experiments demo clean`.
-
-**From Git Bash** (installed with Git for Windows), the Makefile and the `scripts/*.sh` files work unchanged. The Makefile picks `gcc` and the `.exe` suffix automatically:
-
-```bash
-mingw32-make && mingw32-make test
-mingw32-make sanitize CC=clang
-sh scripts/reproduce_and_inspect.sh 4
-CC=gcc sh scripts/benchmark.sh
-```
-
-Notes:
-
-- Use `koinesis.exe` (PowerShell: `.\koinesis.exe`) in place of `./koinesis` in the commands below. In Git Bash, `./koinesis` also works.
-- Create output folders with `mkdir results\main_g20000` (PowerShell) before `--sweep`.
-- `koinesis.exe` writes LF line endings, like macOS. In Windows PowerShell 5.1, `>` re-encodes program output as UTF-16, so to save `--inspect` or `--demo` output byte-for-byte, redirect in Git Bash or `cmd /c "koinesis.exe --inspect FILE > out.txt"`.
-- The repository's `.gitattributes` keeps LF line endings in Windows checkouts. The `.sh` scripts and `results/MANIFEST_SHA256.txt` depend on this.
-- `scripts/paired_comparisons.py` needs Python 3.7 or newer (install Python 3 from https://www.python.org/downloads/windows/). On Windows use an installed Python 3 interpreter (`python` or `py -3`); `python3` may resolve to a Microsoft Store alias. Run it from Git Bash so the redirect keeps LF bytes: `python scripts/paired_comparisons.py > results/main_g20000/paired_comparisons.txt`.
-- LeakSanitizer is not available on Windows. There is no Windows equivalent of the macOS `leaks` check in this repository.
-
-## Run
+### Run
 
 | Purpose | Command | Time (M1 Pro, -O2) |
 |---|---|---|
@@ -146,7 +161,7 @@ Training noise 0.10 is printed as `0.100000001`. That is the exact value of the 
 ## Repository layout
 
 ```
-include/neuromorph_contracts.h   frozen shared API (Technical Lead, team-ratified)
+include/neuromorph_contracts.h   frozen shared API (Rayane, team-ratified)
 src/rng.c          SplitMix64 RNG, bounded sampling                    (Aya)
 src/data.c         concepts, split, episodes, partner sampling         (Hiba)
 src/game.c         noisy channel, referential game                     (Hiba)
@@ -159,10 +174,14 @@ src/demo.c         narrated terminal demonstration                     (integrat
 src/cli.c          command-line entry point                            (integration branch)
 tests/             11 unit/integration test programs
 results/           committed CSV outputs and logs
-docs/              architecture, methods, protocol, results, testing, report, presentation
+docs/              architecture, methods, protocol, results, testing, presentation
 DECISIONS.md       every deviation and analysis definition, with reasons
+docs/WALKTHROUGH.md  start here: guided tour for presenters
+assets/readme/     animated README figures, generated from results/ by scripts/readme_assets/
+site/              interactive landing page: open site/index.html (sim.js ports the C networks)
 ```
 
+The README figures and `site/data.js` are generated from committed output. To rebuild them: `python3 -m pip install fonttools`, then `python3 scripts/readme_assets/build.py`.
 
 ## Troubleshooting
 
@@ -173,17 +192,15 @@ DECISIONS.md       every deviation and analysis definition, with reasons
 | `cannot open DIR/runs.csv for writing` | Create the output directory first: `mkdir -p DIR`. |
 | `invalid or missing value for --train-noise` | Values must lie in [0, 1]. Seeds and generations must be non-negative integers. |
 | Experiments are very slow | You built without optimisation. Use `make` (`-O2`) instead of the bare one-line command. |
-| Different numbers on another machine | Bit-identical floats across platforms are not promised (baseline NFR-04). Results are reproducible on the same build and platform. The Windows comparison reports 15 matching full metric traces, 16 matching final populations and 96 differing metric rows out of 840. Floating-point sensitivity is a plausible explanation, not an isolated cause; the reported condition means differ without changing the qualitative conclusions (`results/logs/windows_reproduction_log.txt`). The committed results are the macOS ones. |
-| Windows: `'gcc' is not recognized` / `C compiler 'gcc' not found` | Install MinGW-w64 (see [Windows](#windows)) and open a new terminal so `PATH` is refreshed. |
-| Windows: `mingw32-make` fails on `mkdir -p` / `set -e` | `make` recipes need a POSIX shell. Run `mingw32-make` from Git Bash, or use `scripts\windows\build.ps1` from PowerShell. |
-| Windows: `sh: set: Illegal option -` or `$'\r': command not found` | The checkout has CRLF line endings (cloned before `.gitattributes` existed). Keep the current folder and any local edits; make a fresh clone after the `.gitattributes` update and run the scripts there. |
-| Windows: a freshly built `.exe` is "blocked by an application control policy" / "Permission denied" | Windows application-control policy may block a locally compiled executable. Use an approved development environment or ask the device administrator to review the block; do not disable system protection as a build step. |
-| Windows: `sanitize` fails to build with gcc | MinGW GCC has no AddressSanitizer. Use clang from llvm-mingw: `build.ps1 sanitize -CC clang` or `mingw32-make sanitize CC=clang`. |
-| Windows: output file in PowerShell is UTF-16 / has CRLF | Windows PowerShell 5.1's `>` re-encodes program output. Redirect in Git Bash or with `cmd /c "... > file"`. Files written by `--out`, `--detail`, `--save` and `--sweep` are unaffected. |
+| Different numbers on another machine | Bit-identical floats across platforms are not promised (baseline NFR-04). Results are reproducible on the same build and platform. |
 
 ## Limitations (short)
 
 - Learning needed 20,000 generations. The preregistered 120 generations stayed at chance (DECISIONS D-03, D-04).
 - There are 5 seeds per condition: results are exploratory, and no significance tests are reported.
 - Held-out accuracy on the diagonal split is a limited proxy for compositional generalisation, not proof of it.
-- Builds and tests were verified with Apple Clang 21 on macOS 27 (arm64) and with MinGW-w64 GCC 16.2 and llvm-mingw Clang 23 on Windows 11 (x86-64). Linux GCC is untested. The committed experiment results were produced on macOS. The Windows log reports 15 matching full metric traces and 16 matching final populations out of 20, with unchanged qualitative conclusions. Native PowerShell execution and Windows leak checking remain unverified by this review (`docs/TESTING.md`).
+- All tests, sanitizer runs and experiments in `results/` used Apple Clang 21 on macOS 27 (arm64). Aya reported in [PR #1](https://github.com/desagencydes-rgb/KOINESIS/pull/1) that, after she added explicit `const` array-pointer casts to `demo.c` and `pipeline.c` for strict GCC C11, the application builds on Windows with `-Wall -Wextra -Wpedantic -Werror`, a two-generation smoke run writes its CSV, and the pipeline tests pass. Her follow-up PR #2 applied the same fix to `tests/test_metrics.c`, with no verification stated. Neither build log is stored in this repository, and the full `make test`, sanitizers and experiments on Windows/GCC are not recorded.
+
+<br>
+
+<img src="assets/readme/footer.svg" width="100%" alt="No backprop. No libraries. Just mutation, selection, and eight agents trying to be understood. Rayane, Aya, Hiba.">

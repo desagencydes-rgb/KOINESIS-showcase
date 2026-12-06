@@ -1,11 +1,11 @@
-# leaks --atExit checks — 2026-12-04T01:54Z
+# leaks --atExit checks — 2026-12-05T15:38Z — commit 5062e6c
 $ ./koinesis --topology restricted --train-noise 0.1 --seed 9 --generations 30 --quiet --save build/leak_pop.txt
-Process 20470: 0 leaks for 0 total leaked bytes.
+Process 38508: 0 leaks for 0 total leaked bytes.
 $ ./koinesis --inspect results/main_g20000/repro/populations/MN-s105.txt
-Process 20474: 0 leaks for 0 total leaked bytes.
+Process 38513: 0 leaks for 0 total leaked bytes.
 $ ./koinesis --demo --generations 20 --games 8
-Process 20478: 0 leaks for 0 total leaked bytes.
+Process 38518: 0 leaks for 0 total leaked bytes.
 $ ./koinesis --baselines
-Process 20482: 0 leaks for 0 total leaked bytes.
+Process 38524: 0 leaks for 0 total leaked bytes.
 $ ./koinesis --sweep --generations 2 --games 4 --quiet --out-dir build/san_sweep
-Process 20486: 0 leaks for 0 total leaked bytes.
+Process 38529: 0 leaks for 0 total leaked bytes.

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOINESIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE  occasion: a research landing page, night-sky calm, exact
+   IDEA   an observatory: you watch a small society of agents talk, then you take the controls
+   PICTURE live 3D orbit of the eight evolved agents trading real messages; then a working game bench
+   COLOUR ink-black ground, teal = group 0 / learned, violet = group 1, coral = noise and failure, amber = held out
+   TYPE   Instrument Serif display + Inter text, JetBrains Mono only for messages and code
+   LAYOUT hero full-bleed scene with title in its lower-left; bench = controls column + stage; stacks below 860px */
+:root{color-scheme:dark;--bg:#07080D;--panel:#0D1019;--panel2:#121625;--line:#1E2336;--line2:#2A3150;--ink:#EEF0F7;--muted:#9AA1B8;--dim:#646B89;--teal:#5EEAD4;--violet:#A78BFA;--amber:#FBBF24;--coral:#FB7185;--sky:#7DD3FC;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}
+h3{font-size:26px}
+p{margin:0 0 14px;max-width:68ch}
+code,.mono{font-family:var(--mono);font-size:.9em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px);border-top:1px solid var(--line)}
+.lede{color:var(--muted);font-size:17px}
+.muted{color:var(--muted)}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;gap:24px;align-items:center;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.nav b{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.02em;margin-right:auto}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav a.opt{display:none}.nav{gap:16px}.nav b{font-size:21px}}
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:end;padding:120px max(5vw,16px) 56px;overflow:hidden;background:radial-gradient(60% 70% at 72% 40%,#1a1440 0%,transparent 70%),radial-gradient(40% 50% at 10% 100%,#0b2a2a 0%,transparent 70%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .copy{position:relative;max-width:640px;pointer-events:none}
+.hero .copy a{pointer-events:auto}
+.hero h1{font-size:clamp(76px,13vw,168px);line-height:.9;letter-spacing:-.02em}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.2;color:var(--muted);margin:16px 0 28px}
+.hero .sub span{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px 28px;margin-bottom:28px}
+.figs div{border-top:1px solid var(--line2);padding-top:10px}
+.figs b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;white-space:nowrap}
+.figs span{font-size:13px;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);color:#05201c;border-color:var(--teal)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.ticker{position:absolute;right:max(5vw,16px);bottom:56px;width:min(380px,30vw);font:13px/1.5 var(--mono);color:var(--muted);pointer-events:none}
+.ticker div{padding:6px 10px;border-left:2px solid var(--line2);margin-top:6px;background:color-mix(in srgb,var(--panel) 75%,transparent);animation:tin .5s ease-out}
+.ticker .ok{border-color:var(--teal)}.ticker .no{border-color:var(--coral)}
+.ticker em{font-style:normal;color:var(--ink)}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:1180px){.ticker{display:none}}
+@media(max-width:760px){.hero{padding-top:min(50vh,400px)}.board .plane{grid-template-columns:repeat(3,64px)}.board .tile{height:64px}.board .tile svg{width:32px;height:32px}.board{min-height:300px}}
+/* bench */
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+.bench{display:grid;gap:16px}
+#controls{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+#controls .ctl{margin:0}
+@media(max-width:1100px){#controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#controls{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ctl{margin-bottom:18px}
+.ctl>label,.ctl>.lab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.agents button,.concepts button{min-height:40px;min-width:40px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font:500 14px Inter,sans-serif;cursor:pointer;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.agents{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.agents button{padding:0;font-family:var(--mono)}
+.agents button.g0{border-color:color-mix(in srgb,var(--teal) 40%,transparent)}
+.agents button.g1{border-color:color-mix(in srgb,var(--violet) 40%,transparent)}
+.agents button[aria-pressed=true].g0{background:var(--teal);color:#05201c}
+.agents button[aria-pressed=true].g1{background:var(--violet);color:#160b33}
+.agents button:disabled{opacity:.25;cursor:not-allowed}
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.concepts button{height:52px;display:grid;place-items:center}
+.concepts button.held{border-style:dashed;border-color:color-mix(in srgb,var(--amber) 60%,transparent)}
+.concepts button[aria-pressed=true]{background:var(--panel);border-color:var(--ink);border-style:solid}
+.concepts svg{width:26px;height:26px}
+input[type=range]{width:100%;accent-color:var(--coral);height:28px}
+.note{font-size:13px;color:var(--amber);margin:8px 0 0}
+.sub2{font-size:13px;color:var(--muted);margin:8px 0 0}
+.concepts button{height:44px}
+.stagebox{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.stagebar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.verdict{font:600 13px var(--mono);padding:6px 14px;border-radius:999px;border:1px solid}
+.verdict.ok{color:var(--teal);border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.verdict.no{color:var(--coral);border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,transparent)}
+.stagescroll{overflow-x:auto;flex:1}
+#stage{display:block;width:100%;min-width:760px;height:auto}
+#stage text{font-family:Inter,sans-serif}
+#stage .m{font-family:var(--mono)}
+#stage [data-ph]{opacity:0;transition:opacity .4s ease}
+#stage [data-ph].on{opacity:1}
+#stage .chip{transition:transform 1.1s cubic-bezier(.6,0,.3,1)}
+.evalgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;margin-top:20px}
+@media(max-width:860px){.evalgrid{grid-template-columns:1fr}}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 4.2em;gap:4px 12px;align-items:center;font-size:14px}
+.row .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--panel2);position:relative;overflow:hidden}
+.row .bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;transition:width .4s}
+.row .bar s{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--amber);left:33.333%}
+.row b{font:600 14px var(--mono);text-align:right;white-space:nowrap}
+.check{font-size:13px;color:var(--muted);margin-top:14px}
+.check b{color:var(--teal);font-weight:600}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px Inter,sans-serif;fill:var(--dim)}
+/* lexicon */
+.lexwrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:1100px){.lexwrap{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+table.lex{border-collapse:separate;border-spacing:4px;font-size:13px;width:100%;min-width:540px}
+.lex th{font-weight:500;color:var(--muted);padding:4px 6px;white-space:nowrap}
+.lex th.held{color:var(--amber);border:1px dashed var(--amber);border-radius:8px}
+.lex td{font:600 14px var(--mono);text-align:center;padding:9px 0;border-radius:8px;color:#0b0d14;cursor:default;transition:outline-color .2s,opacity .2s;outline:2px solid transparent}
+.lex.hl td{opacity:.18}.lex.hl td.match{opacity:1;outline-color:var(--ink)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat div{background:var(--panel2);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:400 30px var(--serif)}
+.stat span{font-size:13px;color:var(--muted)}
+/* results */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:600 13px var(--mono);cursor:pointer;display:flex;gap:8px;align-items:center}
+.chips button i{width:10px;height:10px;border-radius:3px}
+.chips button[aria-pressed=false]{opacity:.4}
+.resgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}
+@media(max-width:960px){.resgrid{grid-template-columns:1fr}}
+#chart{min-height:440px;flex:1}
+.resgrid>.panel:first-child{display:flex;flex-direction:column}
+.tip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;font:12px/1.6 var(--mono);color:var(--ink);opacity:0;transition:opacity .15s;white-space:nowrap}
+table.fin{width:100%;border-collapse:collapse;font-size:14px}
+.fin th{text-align:left;font-weight:500;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line2)}
+.fin td{padding:10px 0;border-bottom:1px solid var(--line)}
+.fin td:not(:first-child),.fin th:not(:first-child){text-align:right;font-family:var(--mono);white-space:nowrap}
+.delta{font:400 clamp(44px,6vw,64px) var(--serif);line-height:1;margin:18px 0 6px}
+.delta small{font-size:.45em;color:var(--muted);font-style:italic}
+/* design */
+.design{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:900px){.design{grid-template-columns:1fr}}
+.board{perspective:900px;display:grid;place-items:center;min-height:380px}
+.board .plane{display:grid;grid-template-columns:repeat(3,92px);gap:12px;transform:rotateX(52deg) rotateZ(-30deg);transform-style:preserve-3d;transition:transform .25s ease-out}
+.board .tile{height:92px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;transform-style:preserve-3d;box-shadow:0 18px 30px -12px #000}
+.board .tile svg{width:46px;height:46px;transform:translateZ(26px) rotateZ(30deg) rotateX(-52deg);filter:drop-shadow(0 10px 6px #0009)}
+.board .tile.held{border:1px dashed var(--amber);background:#17140a}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quad button{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:4px}
+.quad button:hover,.quad button:focus-visible{border-color:var(--ink)}
+.quad b{font:400 44px var(--serif);line-height:1}
+.quad span{font-size:14px;color:var(--muted)}
+/* run */
+.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.cmd{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cmd h3{font-size:22px;margin-bottom:6px}
+.cmd p{font-size:14px;color:var(--muted)}
+.code{position:relative;margin-top:10px}
+.cmd pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 88px 12px 14px;margin:0;font:13px/1.6 var(--mono);color:var(--ink);overflow-x:auto}
+.copy{position:absolute;top:7px;right:7px;min-height:32px;font-size:12px;padding:4px 12px}
+footer{padding:56px max(5vw,16px);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;color:var(--muted);font-size:14px}
+footer b{font:400 28px var(--serif);color:var(--ink);display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#stage .chip,#stage [data-ph]{transition:none}.ticker div{animation:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <b>KOINESIS</b>
+  <a href="#play">Play</a><a href="#lexicon" class="opt">Lexicon</a><a href="#results">Results</a><a href="#design" class="opt">Design</a><a href="#run">Run it</a>
+</nav>
+
+<header class="hero">
+  <canvas id="scene" aria-label="Eight evolved agents orbiting a sphere and exchanging two-symbol messages, live"></canvas>
+  <div class="copy">
+    <h1>KOINESIS</h1>
+    <p class="sub"><span>Eight neural agents evolve a two-symbol code by mutation and selection alone.</span> Do they agree, and can they name what they have never seen?</p>
+    <div class="figs" id="heroFigs">
+      <div><b>0.79–0.90</b><span>training accuracy, within groups</span></div>
+      <div><b>0.35–0.37</b><span>held-out accuracy (chance 0.33)</span></div>
+      <div><b>840 / 840</b><span>metric rows re-run bit-identical</span></div>
+    </div>
+    <div class="cta"><a class="btn primary" href="#play">Play with the agents</a><a class="btn" href="#results">See what happened</a></div>
+  </div>
+  <div class="ticker" id="ticker" aria-live="off"></div>
+</header>
+
+<section class="band" id="play">
+  <div class="wrap">
+    <div class="head">
+      <h2>Take the controls. These are the real evolved agents.</h2>
+      <p class="lede">Each of the 20 final populations in <code>results/main_g20000</code> runs here through a line-for-line port of <code>brain.c</code>, <code>game.c</code> and <code>metrics.c</code>. Pick a run, two agents and a concept; the networks below fire with their actual weights.</p>
+    </div>
+    <div class="bench">
+      <div class="panel" id="controls">
+        <div>
+          <div class="ctl"><div class="lab"><span>Condition</span></div><div class="seg" id="segCond"></div><p class="sub2" id="condNote"></p></div>
+          <div class="ctl" style="margin-top:14px"><div class="lab"><span>Seed</span></div><div class="seg" id="segSeed"></div></div>
+        </div>
+        <div>
+          <div class="ctl"><div class="lab"><span>Speaker</span><span>teal group 0, violet group 1</span></div><div class="agents" id="spk"></div></div>
+          <div class="ctl" style="margin-top:14px"><div class="lab"><span>Listener</span></div><div class="agents" id="lst"></div><p class="note" id="pairNote"></p></div>
+        </div>
+        <div class="ctl"><div class="lab"><span>Concept shown (dashed: held out)</span></div><div class="concepts" id="cpts"></div></div>
+        <div>
+          <div class="ctl"><label for="noise"><span>Channel noise</span><span class="mono" id="noiseVal"></span></label><input type="range" id="noise" min="0" max="0.5" step="0.01" value="0.1"></div>
+          <div class="cta" style="margin-top:14px"><button class="btn primary" id="playBtn">Play round</button><button class="btn" id="autoBtn" aria-pressed="false">Auto-play</button></div>
+        </div>
+      </div>
+      <div class="panel stagebox">
+        <div class="stagebar"><span id="stageCap">—</span><span class="verdict" id="verdict">—</span></div>
+        <div class="stagescroll"><svg id="stage" viewBox="0 0 1100 470" role="img" aria-label="Sender network, noisy channel, receiver network and candidate scores for the current round"></svg></div>
+      </div>
+    </div>
+    <div class="evalgrid">
+      <div class="panel">
+        <h3>Exact accuracy of this population</h3>
+        <p class="muted" style="font-size:14px">Every game in the evaluation sets, every agent pair, averaged over all 16 possible received messages at the noise above. Amber tick = chance.</p>
+        <div class="rows" id="evalRows"></div>
+        <p class="check" id="evalCheck"></p>
+      </div>
+      <div class="panel">
+        <h3>How noise erodes it</h3>
+        <p class="muted" style="font-size:14px">Training and held-out accuracy (within groups) for this population as channel noise rises from 0 to 0.5. Amber line = chance.</p>
+        <div class="fig" id="sweep"><svg></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lexicon">
+  <div class="wrap lexwrap">
+    <div>
+      <h2 style="margin-bottom:18px">The lexicon they evolved</h2>
+      <div class="scroll"><table class="lex" id="lex"></table></div>
+    </div>
+    <div>
+      <p class="lede">What each agent says for each concept in the selected run. Hover a word to see who else uses it. Columns in amber were never a target or candidate during evolution.</p>
+      <div class="stat" id="lexStat"></div>
+      <p id="lexNote" class="muted" style="font-size:15px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="results">
+  <div class="wrap">
+    <div class="head">
+      <h2>Familiar concepts were learned. Unseen ones stayed at chance.</h2>
+      <p class="lede">Within-group accuracy over 20,000 generations, clean channel, for all 20 runs (thin lines) and each condition's mean (bold). Dashed lines are held-out concepts. Hover to read values.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="resgrid">
+      <div class="panel"><div class="fig" id="chart"><svg></svg><div class="tip" id="tip"></div></div></div>
+      <div class="panel">
+        <h3>Final generation</h3>
+        <table class="fin" id="fin"></table>
+        <div class="delta" id="delta"></div>
+        <p class="muted" style="font-size:14px" id="deltaNote"></p>
+        <p style="font-size:15px">Because no condition generalises clearly above chance, the hypothesised mixing × noise interaction is not testable at this budget. That is a null result, reported as one. The preregistered 120-generation budget learned nothing; the main runs used 20,000.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="design">
+  <div class="wrap design">
+    <div class="board" id="board" aria-label="The 3 by 3 concept board; the diagonal is held out"><div class="plane" id="plane"></div></div>
+    <div>
+      <h2 style="margin-bottom:16px">Nine concepts, three hidden. Four ways to live.</h2>
+      <p class="lede">Concepts are colour × shape. The diagonal (red circle, green square, blue triangle) is held out and only used to test generalisation. Four conditions cross who you talk to with how noisy the line is. Pick one to load it on the bench.</p>
+      <div class="quad" id="quad"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="run">
+  <div class="wrap">
+    <h2 style="margin-bottom:24px">Run it yourself</h2>
+    <div class="cmds">
+      <div class="cmd"><h3>Build and test</h3><p>Any C11 compiler and libm. No other dependencies.</p><div class="code"><pre>make
+make test</pre><button class="btn copy" type="button">Copy</button></div></div>
+      <div class="cmd"><h3>Watch one run learn</h3><p>The narrated demo, about a minute at -O2.</p><div class="code"><pre>make demo</pre><button class="btn copy" type="button">Copy</button></div></div>
+      <div class="cmd"><h3>The full experiment</h3><p>4 conditions × 5 seeds × 20,000 generations, about 17 minutes.</p><div class="code"><pre>make experiments</pre><button class="btn copy" type="button">Copy</button></div></div>
+      <div class="cmd"><h3>Inspect a population</h3><p>The same genomes this page runs.</p><div class="code"><pre>./koinesis --inspect results/main_g20000/repro/populations/MN-s105.txt</pre><button class="btn copy" type="button">Copy</button></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><b>KOINESIS</b>Rayane · Aya · Hiba</div>
+  <div style="max-width:52ch">Every number on this page is computed from committed output in <code>results/</code>. Check the port yourself: <code>node site/verify.mjs</code> compares it with <code>summary.csv</code> for all 20 runs.</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const D = window.KOINESIS_DATA, S = window.KSim;
+const $ = (q) => document.querySelector(q);
+const COL = { RC: "#5EEAD4", RN: "#7DD3FC", MC: "#A78BFA", MN: "#FB7185" };
+const HUE = { red: "#F87171", green: "#4ADE80", blue: "#60A5FA" };
+const CONDS = ["RC", "RN", "MC", "MN"], SEEDS = [101, 102, 103, 104, 105];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const st = { cond: "MN", seed: 101, a: 0, b: 1, target: 5, p: 0.1 };
+const tabs = {}, pops = {};
+const runId = () => `${st.cond}-s${st.seed}`;
+const pop = () => (pops[runId()] ??= D.populations[runId()].map((g) => g.map(Math.fround)));
+const tab = () => (tabs[runId()] ??= S.tabulate(pop()));
+const restricted = () => st.cond[0] === "R";
+const trainNoise = () => (st.cond[1] === "N" ? 0.1 : 0);
+const sets = { train: S.evalSet("train"), seen: S.evalSet("seen"), heldout: S.evalSet("heldout") };
+const fmt = (v, d = 3) => v.toFixed(d);
+const shapeSvg = (shape, cx, cy, r, attrs) =>
+  shape === 0 ? `<circle cx="${cx}" cy="${cy}" r="${r}" ${attrs}/>`
+  : shape === 1 ? `<rect x="${cx - r * 0.86}" y="${cy - r * 0.86}" width="${r * 1.72}" height="${r * 1.72}" rx="2" ${attrs}/>`
+  : `<path d="M${cx} ${cy - r * 1.05}L${cx + r * 0.97} ${cy + r * 0.65}L${cx - r * 0.97} ${cy + r * 0.65}Z" ${attrs}/>`;
+const msgColour = (m) => `hsl(${(m * 137.5 + 160) % 360} 72% 66%)`;
+
+/* ---------------- controls ---------------- */
+function seg(el, items, get, set, label = (x) => x) {
+  el.innerHTML = items.map((x) => `<button type="button" data-v="${x}">${label(x)}</button>`).join("");
+  el.onclick = (e) => { const b = e.target.closest("button"); if (b && !b.disabled) { set(b.dataset.v); refresh(); } };
+  return () => el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(get()))));
+}
+const syncCond = seg($("#segCond"), CONDS, () => st.cond, (v) => { st.cond = v; fixPair(); });
+const syncSeed = seg($("#segSeed"), SEEDS, () => st.seed, (v) => { st.seed = +v; });
+const agentBtns = (el, key) => {
+  el.innerHTML = [...Array(8).keys()].map((i) => `<button type="button" class="g${i >> 2}" data-v="${i}" aria-label="agent ${i}">${i}</button>`).join("");
+  el.onclick = (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; st[key] = +b.dataset.v; fixPair(); refresh(); };
+};
+agentBtns($("#spk"), "a"); agentBtns($("#lst"), "b");
+function fixPair() { if (st.b === st.a) st.b = (st.a & 4) + ((st.a + 1) % 4); }
+$("#cpts").innerHTML = [...Array(9).keys()].map((c) => {
+  const col = Object.values(HUE)[Math.floor(c / 3)], held = !S.isTraining(c);
+  return `<button type="button" data-v="${c}" class="${held ? "held" : ""}" aria-label="${S.conceptName(c)}${held ? " (held out)" : ""}"><svg viewBox="-14 -14 28 28">${shapeSvg(c % 3, 0, 0, 10, held ? `fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="3 2"` : `fill="${col}"`)}</svg></button>`;
+}).join("");
+$("#cpts").onclick = (e) => { const b = e.target.closest("button"); if (b) { st.target = +b.dataset.v; play(); syncAll(); } };
+const noise = $("#noise");
+noise.oninput = () => { st.p = +noise.value; $("#noiseVal").textContent = st.p.toFixed(2); renderEval(); };
+$("#playBtn").onclick = () => play();
+let auto = null;
+$("#autoBtn").onclick = (e) => {
+  const on = !auto; e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "Stop" : "Auto-play";
+  if (on) { const step = () => { st.target = Math.floor(Math.random() * 9); play(); syncAll(); }; step(); auto = setInterval(step, 4200); }
+  else { clearInterval(auto); auto = null; }
+};
+
+function syncAll() {
+  syncCond(); syncSeed();
+  for (const [el, key] of [["#spk", "a"], ["#lst", "b"]])
+    $(el).querySelectorAll("button").forEach((b) => {
+      const v = +b.dataset.v;
+      b.setAttribute("aria-pressed", String(v === st[key]));
+      b.disabled = key === "b" && v === st.a;
+    });
+  $("#cpts").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.v === st.target)));
+  $("#noiseVal").textContent = st.p.toFixed(2);
+  $("#condNote").textContent = `${restricted() ? "restricted" : "mixed"} partners · trained at noise ${trainNoise().toFixed(2)}`;
+  $("#pairNote").textContent = restricted() && !S.sameGroup(st.a, st.b) ? "In this condition these two never played each other during evolution." : "";
+}
+function refresh() { syncAll(); play(); renderEval(); renderSweep(); renderLex(); }
+
+/* ---------------- one round ---------------- */
+let timers = [];
+function play() {
+  const g = pop(), a = st.a, b = st.b, t = st.target;
+  const pool = [...Array(9).keys()].filter((c) => c !== t);
+  const d = pool.sort(() => Math.random() - 0.5).slice(0, 2);
+  const pos = Math.floor(Math.random() * 3), cands = [];
+  cands[pos] = t; cands[(pos + 1) % 3] = d[0]; cands[(pos + 2) % 3] = d[1];
+  const snd = S.senderForward(g[a], t);
+  const heard = S.corrupt(snd.message, st.p);
+  const passes = cands.map((c) => S.receiverForward(g[b], heard, c));
+  const choice = S.choose(passes.map((x) => x.score));
+  drawStage({ a, b, t, cands, pos, snd, heard, passes, choice });
+}
+
+function drawStage(r) {
+  timers.forEach(clearTimeout); timers = [];
+  const ok = r.choice === r.pos;
+  const v = $("#verdict"); v.textContent = "…"; v.className = "verdict";
+  $("#stageCap").textContent = `${runId()} · agent ${r.a} sees “${S.conceptName(r.t)}”${S.isTraining(r.t) ? "" : " (held out)"} → agent ${r.b}`;
+  const col = (n, x, cy, sp) => [...Array(n).keys()].map((i) => [x, cy + (i - (n - 1) / 2) * sp]);
+  const CY = 236, sIn = col(6, 230, CY, 34), sHid = col(12, 320, CY, 27), sOut = col(8, 410, CY, 33);
+  const rIn = col(14, 720, CY, 23), rHid = col(12, 810, CY, 27), rOut = col(1, 880, CY, 0);
+  const g = pop(), ga = g[r.a], gb = g[r.b];
+  const node = (p, val, ph, colr) => `<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#121625" stroke="#2A3150"/>` +
+    (ph ? `<circle data-ph="${ph}" cx="${p[0]}" cy="${p[1]}" r="6.5" fill="${colr || (val >= 0 ? "#5EEAD4" : "#FB7185")}" fill-opacity="${Math.min(1, Math.abs(val)).toFixed(2)}"/>` : "");
+  const edge = (p, q, w, ph, colr) => `<line data-ph="${ph}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${colr || (w >= 0 ? "#5EEAD4" : "#FB7185")}" stroke-opacity="${Math.min(0.9, Math.abs(w) * 0.35).toFixed(2)}" stroke-width="${Math.min(3, 0.4 + Math.abs(w)).toFixed(2)}"/>`;
+  let s = "";
+  // faint scaffolding
+  s += `<g stroke="#1E2336" stroke-width=".7">`;
+  for (const [A, B] of [[sIn, sHid], [sHid, sOut], [rIn, rHid], [rHid, rOut]]) for (const p of A) for (const q of B) s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;
+  s += `</g>`;
+  // concept card
+  const c = r.t, held = !S.isTraining(c), ch = Object.values(HUE)[Math.floor(c / 3)];
+  s += `<g data-ph="1"><rect x="24" y="126" width="150" height="220" rx="16" fill="#0D1019" stroke="${held ? "#FBBF24" : "#2A3150"}" ${held ? 'stroke-dasharray="5 5"' : ""}/>
+    <text x="99" y="156" text-anchor="middle" font-size="12" fill="#9AA1B8">agent ${r.a} sees</text>
+    ${shapeSvg(c % 3, 99, 228, 38, `fill="${ch}"`)}
+    <text x="99" y="306" text-anchor="middle" font-size="24" fill="#EEF0F7" style="font-family:var(--serif);font-style:italic">${S.conceptName(c)}</text>
+    ${held ? `<text x="99" y="330" text-anchor="middle" font-size="11" fill="#FBBF24" class="m">held out</text>` : ""}</g>`;
+  // sender layer 1: edges from active inputs, coloured by weight sign
+  const W = (base, j, i, nIn) => ga[base + j * nIn + i];
+  r.snd.input.forEach((x, i) => { if (x) sHid.forEach((q, j) => (s += edge(sIn[i], q, W(0, j, i, 6), 2))); });
+  const [w0, w1] = r.snd.message, wins = [w0, 4 + w1];
+  sHid.forEach((p, j) => wins.forEach((k) => (s += edge(p, sOut[k], ga[84 + k * 12 + j] * r.snd.hidden[j], 3))));
+  sIn.forEach((p, i) => (s += node(p, r.snd.input[i], r.snd.input[i] ? 1 : 0, "#EEF0F7")));
+  sHid.forEach((p, j) => (s += node(p, r.snd.hidden[j], 2)));
+  const lmax = Math.max(...r.snd.logits.map(Math.abs)) || 1;
+  sOut.forEach((p, k) => {
+    s += node(p, r.snd.logits[k] / lmax, 3);
+    s += `<text x="${p[0] + 16}" y="${p[1] + 4}" font-size="12" class="m" fill="${wins.includes(k) ? "#EEF0F7" : "#646B89"}">${"ABCD"[k % 4]}</text>`;
+    if (wins.includes(k)) s += `<circle data-ph="3" cx="${p[0]}" cy="${p[1]}" r="11" fill="none" stroke="#EEF0F7"/>`;
+  });
+  s += `<text x="436" y="${sOut[1][1] + 4}" font-size="10" fill="#646B89">1st</text><text x="436" y="${sOut[5][1] + 4}" font-size="10" fill="#646B89">2nd</text>`;
+  // channel
+  s += `<rect x="478" y="${CY - 30}" width="190" height="60" rx="30" fill="#0D1019" stroke="#2A3150"/>
+    <text x="573" y="${CY + 54}" text-anchor="middle" font-size="12" fill="#646B89">noise p = ${st.p.toFixed(2)} per symbol</text>`;
+  [0, 1].forEach((k) => {
+    const flipped = r.heard[k] !== r.snd.message[k];
+    const x0 = 512 + k * 40, dx = 110;
+    s += `<g data-ph="3"><g class="chip" id="chip${k}" style="transform:translate(0px,0px)">
+      <rect x="${x0 - 17}" y="${CY - 17}" width="34" height="34" rx="9" fill="#07080D" stroke="${flipped ? "#FB7185" : "#5EEAD4"}" stroke-width="1.5"/>
+      <text x="${x0}" y="${CY + 6}" text-anchor="middle" font-size="17" font-weight="600" class="m" fill="#EEF0F7">${"ABCD"[r.snd.message[k]]}</text>
+      ${flipped ? `<g data-ph="4"><rect x="${x0 - 17}" y="${CY - 17}" width="34" height="34" rx="9" fill="#2a0d16"/><text x="${x0}" y="${CY + 6}" text-anchor="middle" font-size="17" font-weight="600" class="m" fill="#FB7185">${"ABCD"[r.heard[k]]}</text></g>` : ""}
+    </g></g>`;
+    void dx;
+  });
+  const flips = [0, 1].filter((k) => r.heard[k] !== r.snd.message[k]).length;
+  s += `<text data-ph="4" x="573" y="${CY - 44}" text-anchor="middle" font-size="13" class="m" fill="${flips ? "#FB7185" : "#5EEAD4"}">${flips ? `noise: ${S.msgString(r.snd.message)} → ${S.msgString(r.heard)}` : `arrived intact: ${S.msgString(r.heard)}`}</text>`;
+  // receiver: the pass for the chosen candidate
+  const pass = r.passes[r.choice];
+  pass.input.forEach((x, i) => { if (x) rHid.forEach((q, j) => (s += edge(rIn[i], q, gb[188 + j * 14 + i], 5))); });
+  rHid.forEach((p, j) => (s += edge(p, rOut[0], gb[368 + j] * pass.hidden[j], 5)));
+  rIn.forEach((p, i) => (s += node(p, pass.input[i], pass.input[i] ? 5 : 0, i < 8 ? "#EEF0F7" : "#A78BFA")));
+  rIn.slice(0, 8).forEach((p, i) => (s += `<text x="${p[0] - 18}" y="${p[1] + 4}" font-size="11" class="m" fill="#646B89" text-anchor="middle">${"ABCD"[i % 4]}</text>`));
+  s += `<text x="690" y="${rIn[11][1]}" font-size="10" fill="#646B89" text-anchor="end">cand.</text>`;
+  rHid.forEach((p, j) => (s += node(p, pass.hidden[j], 5)));
+  s += node(rOut[0], 1, 5, "#EEF0F7");
+  // candidates
+  const scores = r.passes.map((x) => x.score), smax = Math.max(4, ...scores.map(Math.abs));
+  r.cands.forEach((cc, i) => {
+    const y = 74 + i * 116, isT = i === r.pos, chosen = i === r.choice, hue = Object.values(HUE)[Math.floor(cc / 3)];
+    const w = (scores[i] / smax) * 78;
+    s += `<g data-ph="${6}"><rect x="914" y="${y}" width="172" height="96" rx="14" fill="#0D1019" stroke="${chosen ? (ok ? "#5EEAD4" : "#FB7185") : "#2A3150"}" stroke-width="${chosen ? 2 : 1}"/>
+      ${shapeSvg(cc % 3, 940, y + 28, 11, `fill="${hue}"`)}
+      <text x="960" y="${y + 33}" font-size="14" fill="#EEF0F7">${S.conceptName(cc)}</text>
+      ${isT ? `<text x="1076" y="${y + 16}" font-size="10" text-anchor="end" fill="#FBBF24" class="m">target</text>` : ""}
+      <rect x="922" y="${y + 58}" width="156" height="2" fill="#1E2336"/><rect x="999.5" y="${y + 50}" width="1" height="18" fill="#2A3150"/>
+      <rect x="${w >= 0 ? 1000 : 1000 + w}" y="${y + 54}" width="${Math.abs(w).toFixed(1)}" height="10" rx="3" fill="#A78BFA"/>
+      <text x="1078" y="${y + 86}" font-size="12" class="m" text-anchor="end" fill="#9AA1B8">${scores[i] >= 0 ? "+" : ""}${scores[i].toFixed(3)}</text>
+      ${chosen ? `<text x="922" y="${y + 86}" font-size="11" class="m" fill="${ok ? "#5EEAD4" : "#FB7185"}">chosen</text>` : ""}</g>`;
+  });
+  const labs = [[99, "concept"], [320, "sender 6 → 12 → 8"], [573, "noisy channel"], [800, "receiver 14 → 12 → 1"], [1000, "3 candidates"]];
+  s += labs.map(([x, t]) => `<text x="${x}" y="452" text-anchor="middle" font-size="12" fill="#9AA1B8">${t}</text>`).join("");
+  const stage = $("#stage"); stage.innerHTML = s;
+  const show = (k) => stage.querySelectorAll(`[data-ph="${k}"]`).forEach((e) => e.classList.add("on"));
+  const move = () => [0, 1].forEach((k) => { const e = stage.querySelector(`#chip${k}`); if (e) e.style.transform = "translate(110px,0px)"; });
+  const finish = () => { v.textContent = ok ? "correct" : "wrong"; v.className = "verdict " + (ok ? "ok" : "no"); };
+  if (reduce) { [1, 2, 3, 4, 5, 6].forEach(show); move(); finish(); return; }
+  const plan = [[0, () => show(1)], [350, () => show(2)], [800, () => show(3)], [1200, move], [1750, () => show(4)], [2300, () => show(5)], [2800, () => show(6)], [3200, finish]];
+  plan.forEach(([t, fn]) => timers.push(setTimeout(fn, t)));
+}
+
+/* ---------------- exact evaluation ---------------- */
+function renderEval() {
+  const T = tab(), p = st.p;
+  const rows = [
+    ["Training concepts, within groups", S.populationAccuracy(T, "within", sets.train, p), "train_within", "#5EEAD4"],
+    ["All seen concepts as targets, within", S.populationAccuracy(T, "within", sets.seen, p), "seen_within", "#7DD3FC"],
+    ["Held-out concepts, within groups", S.populationAccuracy(T, "within", sets.heldout, p), "unseen_within", "#FB7185"],
+    ["Held-out concepts, all pairs", S.populationAccuracy(T, "all", sets.heldout, p), "unseen_all", "#FBBF24"],
+  ];
+  $("#evalRows").innerHTML = rows.map(([l, v, , c]) => `<div class="row"><span>${l}</span><b>${fmt(v)}</b><div class="bar"><i style="width:${(v * 100).toFixed(1)}%;background:${c}"></i><s></s></div></div>`).join("");
+  const key = Math.abs(p) < 1e-9 ? "p0" : Math.abs(p - 0.1) < 1e-9 ? "p10" : null;
+  const chk = $("#evalCheck");
+  if (key) {
+    const ref = D.summary[runId()][key];
+    const ok = rows.every(([, v, k]) => Math.abs(v - ref[k]) < 1e-6);
+    chk.innerHTML = `At noise ${p.toFixed(2)} these are also in <code>summary.csv</code>: <b>${ok ? "they match to 6 decimals" : "mismatch"}</b>.`;
+  } else chk.textContent = "Set noise to 0.00 or 0.10 to compare with the committed summary.csv.";
+}
+
+function renderSweep() {
+  const T = tab(), ps = [...Array(26).keys()].map((i) => i / 50);
+  const tr = ps.map((p) => S.populationAccuracy(T, "within", sets.train, p));
+  const ho = ps.map((p) => S.populationAccuracy(T, "within", sets.heldout, p));
+  const box = $("#sweep"), svg = box.querySelector("svg");
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight, m = { l: 40, r: 70, t: 14, b: 30 };
+    const X = (p) => m.l + (W - m.l - m.r) * (p / 0.5), Y = (v) => m.t + (H - m.t - m.b) * (1 - v);
+    const line = (vals) => "M" + vals.map((v, i) => `${X(ps[i]).toFixed(1)} ${Y(v).toFixed(1)}`).join("L");
+    let s = [0, 0.25, 0.5, 0.75, 1].map((v) => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1E2336"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("");
+    s += [0, 0.1, 0.2, 0.3, 0.4, 0.5].filter((_, i) => W > 420 || i % 2 === 0).map((p) => `<text x="${X(p)}" y="${H - 8}" text-anchor="middle">${p.toFixed(1)}</text>`).join("");
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(1 / 3)}" y2="${Y(1 / 3)}" stroke="#FBBF24" stroke-dasharray="5 4"/>`;
+    s += `<path d="${line(tr)}" fill="none" stroke="#5EEAD4" stroke-width="2.5"/><path d="${line(ho)}" fill="none" stroke="#FB7185" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+    s += `<text x="${W - m.r + 6}" y="${Y(tr.at(-1)) + 4}" style="fill:#5EEAD4">training</text><text x="${W - m.r + 6}" y="${Y(ho.at(-1)) + 16}" style="fill:#FB7185">held-out</text>`;
+    s += `<line id="pm" x1="${X(st.p)}" x2="${X(st.p)}" y1="${m.t}" y2="${H - m.b}" stroke="#EEF0F7" stroke-opacity=".5"/>`;
+    svg.innerHTML = s;
+  };
+  draw(); sweepDraw = draw;
+}
+let sweepDraw = null;
+new ResizeObserver(() => sweepDraw && sweepDraw()).observe($("#sweep"));
+noise.addEventListener("input", () => sweepDraw && sweepDraw());
+
+/* ---------------- lexicon ---------------- */
+function renderLex() {
+  const T = tab(), codes = [...Array(9).keys()];
+  let h = `<tr><th></th>${codes.map((c) => `<th class="${S.isTraining(c) ? "" : "held"}" title="${S.conceptName(c)}${S.isTraining(c) ? "" : " (held out)"}"><svg width="18" height="18" viewBox="-10 -10 20 20">${shapeSvg(c % 3, 0, 0, 7, S.isTraining(c) ? `fill="${Object.values(HUE)[Math.floor(c / 3)]}"` : `fill="none" stroke="${Object.values(HUE)[Math.floor(c / 3)]}" stroke-width="2" stroke-dasharray="3 2"`)}</svg></th>`).join("")}</tr>`;
+  for (let a = 0; a < 8; a++) {
+    h += `<tr><th style="color:${a < 4 ? "#5EEAD4" : "#A78BFA"}">agent ${a}</th>` + codes.map((c) => {
+      const m = T.sent[a][c], idx = m[0] * 4 + m[1];
+      return `<td data-m="${idx}" style="background:${msgColour(idx)}" title="agent ${a}: ${S.conceptName(c)}">${S.msgString(m)}</td>`;
+    }).join("") + `</tr>`;
+  }
+  const lex = $("#lex"); lex.innerHTML = h;
+  lex.onpointerover = (e) => { const td = e.target.closest("td"); lex.classList.toggle("hl", !!td); lex.querySelectorAll("td").forEach((x) => x.classList.toggle("match", !!td && x.dataset.m === td.dataset.m)); };
+  lex.onpointerleave = () => lex.classList.remove("hl");
+  const ag = { all: S.agreement(T, "all"), within: S.agreement(T, "within"), between: S.agreement(T, "between") };
+  $("#lexStat").innerHTML = [["all pairs", ag.all], ["within groups", ag.within], ["between groups", ag.between]].map(([l, v]) => `<div><b>${fmt(v, 2)}</b><span>agreement, ${l}</span></div>`).join("");
+  let coll = 0, n = 0;
+  for (let a = 0; a < 8; a++) for (const c of [0, 4, 8]) { n++; const m = S.msgString(T.sent[a][c]); if ([1, 2, 3, 5, 6, 7].some((k) => S.msgString(T.sent[a][k]) === m)) coll++; }
+  const distinct = [...Array(8).keys()].reduce((s, a) => s + new Set(T.sent[a].map(S.msgString)).size, 0) / 8;
+  $("#lexNote").textContent = `In ${runId()}, ${coll} of ${n} held-out messages are a word the same agent already uses for a training concept, and each agent uses ${distinct.toFixed(1)} distinct words for 9 concepts. Once spoken, such a held-out concept is indistinguishable from that training concept, so a listener offered both as candidates cannot tell them apart.`;
+}
+
+/* ---------------- results chart ---------------- */
+const vis = Object.fromEntries(CONDS.map((c) => [c, true]));
+$("#chips").innerHTML = CONDS.map((c) => `<button type="button" data-c="${c}" aria-pressed="true"><i style="background:${COL[c]}"></i>${c}</button>`).join("");
+$("#chips").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; vis[b.dataset.c] = !vis[b.dataset.c]; b.setAttribute("aria-pressed", String(vis[b.dataset.c])); drawChart(); };
+const runsOf = (c) => SEEDS.map((s) => D.curves[`${c}-s${s}`]);
+const mean = (c, k) => runsOf(c)[0].gen.map((_, i) => runsOf(c).reduce((s, r) => s + r[k][i], 0) / 5);
+const means = Object.fromEntries(CONDS.map((c) => [c, { train: mean(c, "train"), unseen: mean(c, "unseen") }]));
+const gens = D.curves["RC-s101"].gen;
+let chartScale = null;
+function drawChart() {
+  const box = $("#chart"), svg = box.querySelector("svg"), W = box.clientWidth, H = box.clientHeight;
+  const m = { l: 44, r: W < 520 ? 30 : 66, t: 16, b: 34 };
+  const X = (g) => m.l + (W - m.l - m.r) * (g / 20000), Y = (v) => m.t + (H - m.t - m.b) * (1 - (v - 0.2) / 0.8);
+  chartScale = { X, m, W };
+  const path = (vals) => "M" + vals.map((v, i) => `${X(gens[i]).toFixed(1)} ${Y(v).toFixed(1)}`).join("L");
+  let s = [0.2, 0.4, 0.6, 0.8, 1].map((v) => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1E2336"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`).join("");
+  s += [0, 5000, 10000, 15000, 20000].filter((_, i) => W > 520 || i % 2 === 0).map((g) => `<text x="${X(g)}" y="${H - 10}" text-anchor="middle">${g.toLocaleString("en")}</text>`).join("");
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(1 / 3)}" y2="${Y(1 / 3)}" stroke="#FBBF24" stroke-dasharray="6 5"/><text x="${W - m.r}" y="${Y(1 / 3) + 16}" text-anchor="end" style="fill:#FBBF24">chance</text>`;
+  for (const c of CONDS) {
+    if (!vis[c]) continue;
+    for (const r of runsOf(c)) s += `<path d="${path(r.train)}" fill="none" stroke="${COL[c]}" stroke-opacity=".18"/><path d="${path(r.unseen)}" fill="none" stroke="${COL[c]}" stroke-opacity=".14" stroke-dasharray="3 3"/>`;
+  }
+  for (const c of CONDS) {
+    if (!vis[c]) continue;
+    s += `<path d="${path(means[c].train)}" fill="none" stroke="${COL[c]}" stroke-width="2.6"/><path d="${path(means[c].unseen)}" fill="none" stroke="${COL[c]}" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+  }
+  if (W >= 520) {
+    const ends = CONDS.filter((c) => vis[c]).map((c) => [Y(means[c].train.at(-1)), c]).sort((a, b) => a[0] - b[0]);
+    for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 15);
+    s += ends.map(([y, c]) => `<text x="${W - m.r + 8}" y="${y + 4}" style="fill:${COL[c]};font-family:var(--mono);font-weight:600">${c} ${means[c].train.at(-1).toFixed(2)}</text>`).join("");
+  }
+  s += `<line id="cross" y1="${m.t}" y2="${H - m.b}" stroke="#EEF0F7" stroke-opacity="0"/>`;
+  svg.innerHTML = s;
+}
+new ResizeObserver(drawChart).observe($("#chart"));
+$("#chart").onpointermove = (e) => {
+  if (!chartScale) return;
+  const box = $("#chart"), rect = box.getBoundingClientRect(), x = e.clientX - rect.left, { X, m, W } = chartScale;
+  const g = Math.max(0, Math.min(20000, ((x - m.l) / (W - m.l - m.r)) * 20000)), i = Math.round(g / 1000);
+  const cr = box.querySelector("#cross"); cr.setAttribute("x1", X(gens[i])); cr.setAttribute("x2", X(gens[i])); cr.setAttribute("stroke-opacity", ".4");
+  const tip = $("#tip");
+  tip.innerHTML = `gen ${gens[i].toLocaleString("en")}<br>` + CONDS.filter((c) => vis[c]).map((c) => `<span style="color:${COL[c]}">${c}</span> train ${fmt(means[c].train[i])} · held-out ${fmt(means[c].unseen[i])}`).join("<br>");
+  tip.style.opacity = 1;
+  tip.style.left = Math.min(x + 14, rect.width - tip.offsetWidth - 8) + "px"; tip.style.top = "12px";
+};
+$("#chart").onpointerleave = () => { $("#tip").style.opacity = 0; const cr = $("#chart #cross"); if (cr) cr.setAttribute("stroke-opacity", 0); };
+{
+  const avg = (c, k) => SEEDS.reduce((s, sd) => s + D.summary[`${c}-s${sd}`].p0[k], 0) / 5;
+  $("#fin").innerHTML = `<tr><th>Condition</th><th>Train</th><th>Held-out</th><th>Agreement</th></tr>` + CONDS.map((c) => `<tr><td><span style="color:${COL[c]};font-family:var(--mono);font-weight:600">${c}</span></td><td>${fmt(avg(c, "train_within"))}</td><td style="color:#FB7185">${fmt(avg(c, "unseen_within"))}</td><td>${fmt(avg(c, "agree_all"))}</td></tr>`).join("");
+  const iu = D.interaction.unseen_within;
+  $("#delta").innerHTML = `Δ ${iu.delta >= 0 ? "+" : "−"}${Math.abs(iu.delta).toFixed(3)} <small>± ${iu.sd.toFixed(3)}</small>`;
+  $("#deltaNote").textContent = `Mixing × noise interaction on held-out accuracy, (MN−RN) − (MC−RC), paired over 5 seeds; positive in ${iu.pos} of 5.`;
+  $("#quad").innerHTML = CONDS.map((c) => `<button type="button" data-c="${c}"><b style="color:${COL[c]}">${c}</b><span>${c[0] === "R" ? "restricted: groups {0–3}, {4–7}" : "mixed: any other agent"}<br>training noise ${c[1] === "N" ? "0.10" : "0.00"} · agreement ${fmt(avg(c, "agree_all"), 2)}</span></button>`).join("");
+  $("#quad").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; st.cond = b.dataset.c; st.p = trainNoise(); noise.value = st.p; fixPair(); refresh(); $("#play").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+}
+
+/* ---------------- concept board ---------------- */
+$("#plane").innerHTML = [...Array(9).keys()].map((c) => {
+  const held = !S.isTraining(c), col = Object.values(HUE)[Math.floor(c / 3)];
+  return `<div class="tile ${held ? "held" : ""}"><svg viewBox="-24 -24 48 48">${shapeSvg(c % 3, 0, 0, 16, held ? `fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="4 3"` : `fill="${col}"`)}</svg></div>`;
+}).join("");
+if (!reduce) $("#board").onpointermove = (e) => {
+  const r = e.currentTarget.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+  $("#plane").style.transform = `rotateX(${52 - dy * 18}deg) rotateZ(${-30 + dx * 30}deg)`;
+};
+
+/* ---------------- copy buttons ---------------- */
+document.querySelectorAll(".copy").forEach((b) => (b.onclick = async () => {
+  const text = b.parentElement.querySelector("pre").textContent.trim();
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; }
+  setTimeout(() => (b.textContent = "Copy"), 1600);
+}));
+
+/* ---------------- 3D hero ---------------- */
+function hero() {
+  const cv = $("#scene");
+  if (!window.THREE) return;
+  const T3 = THREE, R = new T3.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new T3.Scene(), cam = new T3.PerspectiveCamera(42, 1, 0.1, 200);
+  scene.fog = new T3.FogExp2(0x07080d, 0.035);
+  const world = new T3.Group(); scene.add(world);
+  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.25, "rgba(255,255,255,.35)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T3.CanvasTexture(c); })();
+  const glow = (color, size, op = 1) => { const s = new T3.Sprite(new T3.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: op, blending: T3.AdditiveBlending, depthWrite: false })); s.scale.set(size, size, 1); return s; };
+  // core: convention space
+  const ico = new T3.IcosahedronGeometry(1.75, 2);
+  const core = new T3.Group(); world.add(core);
+  core.add(new T3.LineSegments(new T3.EdgesGeometry(ico, 1), new T3.LineBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.32 })));
+  core.add(new T3.Points(ico, new T3.PointsMaterial({ color: 0xeef0f7, size: 0.05, transparent: true, opacity: 0.85 })));
+  core.add(glow(0x6d4fd8, 7, 0.5));
+  // stars
+  const sg = new T3.BufferGeometry(), sp = [];
+  for (let i = 0; i < 900; i++) { const r = 25 + Math.random() * 40, t = Math.random() * 6.283, u = Math.random() * 2 - 1; sp.push(r * Math.sqrt(1 - u * u) * Math.cos(t), r * u, r * Math.sqrt(1 - u * u) * Math.sin(t)); }
+  sg.setAttribute("position", new T3.Float32BufferAttribute(sp, 3));
+  scene.add(new T3.Points(sg, new T3.PointsMaterial({ color: 0x9aa1b8, size: 0.09, transparent: true, opacity: 0.7 })));
+  // orbit
+  const orbit = new T3.Group(); orbit.rotation.x = 0.38; orbit.rotation.z = -0.12; world.add(orbit);
+  const OR = 3.7, ringPts = [...Array(129).keys()].map((i) => new T3.Vector3(OR * Math.cos(i / 64 * Math.PI), 0, OR * Math.sin(i / 64 * Math.PI)));
+  const ring = new T3.Line(new T3.BufferGeometry().setFromPoints(ringPts), new T3.LineDashedMaterial({ color: 0x3a4370, dashSize: 0.08, gapSize: 0.14 }));
+  ring.computeLineDistances(); orbit.add(ring);
+  const agents = [...Array(8).keys()].map((i) => {
+    const col = i < 4 ? 0x5eead4 : 0xa78bfa, g = new T3.Group();
+    g.add(new T3.Mesh(new T3.SphereGeometry(0.13, 24, 16), new T3.MeshBasicMaterial({ color: col })));
+    const halo = glow(col, 0.8, 0.85); g.add(halo); orbit.add(g);
+    return { g, halo, col, flash: 0, flashCol: new T3.Color(col) };
+  });
+  // message labels
+  const labelCache = {};
+  const label = (text, color) => {
+    const k = text + color; if (labelCache[k]) return labelCache[k];
+    const c = document.createElement("canvas"); c.width = 160; c.height = 80; const x = c.getContext("2d");
+    x.fillStyle = "rgba(7,8,13,.92)"; x.strokeStyle = color; x.lineWidth = 4;
+    x.beginPath(); x.roundRect(14, 12, 132, 56, 16); x.fill(); x.stroke();
+    x.fillStyle = "#EEF0F7"; x.font = "600 34px 'JetBrains Mono', monospace"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 80, 42);
+    return (labelCache[k] = new T3.CanvasTexture(c));
+  };
+  const comets = [];
+  const ticker = $("#ticker");
+  const spawn = () => {
+    const Tb = tab();
+    let a = Math.floor(Math.random() * 8), b;
+    do { b = restricted() ? (a & 4) + Math.floor(Math.random() * 4) : Math.floor(Math.random() * 8); } while (b === a);
+    const t = Math.floor(Math.random() * 9), pool = [...Array(9).keys()].filter((c) => c !== t).sort(() => Math.random() - 0.5);
+    const cands = [t, pool[0], pool[1]];
+    const sent = Tb.sent[a][t], heard = S.corrupt(sent, trainNoise()), hi = heard[0] * 4 + heard[1];
+    const ok = S.choose(cands.map((c) => Tb.score[b][hi][c])) === 0;
+    const colr = a < 4 ? "#5EEAD4" : "#A78BFA";
+    const spr = new T3.Sprite(new T3.SpriteMaterial({ map: label(S.msgString(heard), colr), transparent: true, depthWrite: false }));
+    spr.scale.set(0.9, 0.45, 1);
+    const head = glow(a < 4 ? 0x5eead4 : 0xa78bfa, 0.7);
+    scene.add(spr); scene.add(head);
+    comets.push({ a, b, t0: performance.now(), dur: 2300, spr, head, ok });
+    const line = document.createElement("div");
+    line.className = ok ? "ok" : "no";
+    line.textContent = `agent ${a} → ${b} · ${S.conceptName(t)}${S.isTraining(t) ? "" : "*"} · `;
+    const em = document.createElement("em"); em.textContent = S.msgString(sent) === S.msgString(heard) ? S.msgString(sent) : `${S.msgString(sent)}→${S.msgString(heard)}`;
+    line.append(em, document.createTextNode(ok ? " · understood" : " · misread"));
+    setTimeout(() => { ticker.prepend(line); while (ticker.children.length > 5) ticker.lastChild.remove(); }, 2300);
+  };
+  const resize = () => {
+    const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    const narrow = w < 760, aspect = w / h;
+    camZ = narrow ? Math.max(11.5, 8.6 / (0.768 * aspect)) : 11.5;
+    scene.fog.density = 0.035 * 11.5 / camZ;
+    world.position.set(narrow ? 0 : 3.3, narrow ? 0.29 * 0.768 * camZ : 0.5, 0);
+    look.set(narrow ? 0 : world.position.x * 0.55, narrow ? 0 : world.position.y * 0.6, 0);
+  };
+  let camZ = 11.5; const look = new T3.Vector3();
+  new ResizeObserver(resize).observe(cv);
+  let mx = 0, my = 0;
+  addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+  const pa = new T3.Vector3(), pb = new T3.Vector3(), mid = new T3.Vector3(), tmp = new T3.Vector3();
+  let last = 0, visible = true;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(cv);
+  const speed = reduce ? 0.15 : 1;
+  const loop = (now) => {
+    requestAnimationFrame(loop);
+    if (!visible) return;
+    const t = now * 0.001 * speed;
+    agents.forEach((ag, i) => {
+      const th = t * 0.16 + (i * Math.PI) / 4;
+      ag.g.position.set(OR * Math.cos(th), 0, OR * Math.sin(th));
+      ag.flash *= 0.94;
+      ag.halo.material.color.set(ag.col).lerp(ag.flashCol, ag.flash);
+      ag.halo.scale.setScalar(0.8 + ag.flash * 1.4);
+    });
+    core.rotation.y = t * 0.12; core.rotation.x = Math.sin(t * 0.2) * 0.15;
+    if (!reduce && now - last > 1100) { last = now; spawn(); }
+    for (let k = comets.length - 1; k >= 0; k--) {
+      const c = comets[k], u = Math.min(1, (now - c.t0) / c.dur), e = u * u * (3 - 2 * u);
+      agents[c.a].g.getWorldPosition(pa); agents[c.b].g.getWorldPosition(pb);
+      mid.addVectors(pa, pb).multiplyScalar(0.5); mid.y += 1.6;
+      tmp.copy(pa).multiplyScalar((1 - e) ** 2).addScaledVector(mid, 2 * (1 - e) * e).addScaledVector(pb, e * e);
+      c.head.position.copy(tmp); c.spr.position.copy(tmp).add(new T3.Vector3(0, 0.42, 0));
+      const fade = Math.sin(Math.PI * u); c.spr.material.opacity = Math.min(1, fade * 1.6); c.head.material.opacity = fade;
+      if (u >= 1) {
+        const ag = agents[c.b]; ag.flash = 1; ag.flashCol.set(c.ok ? 0x5eead4 : 0xfb7185);
+        scene.remove(c.spr, c.head); c.spr.material.dispose(); c.head.material.dispose(); comets.splice(k, 1);
+      }
+    }
+    cam.position.x += (mx * 1.6 - cam.position.x) * 0.04;
+    cam.position.y += (1.4 - my * 1.2 - cam.position.y) * 0.04;
+    cam.position.z = camZ; cam.lookAt(look);
+    R.render(scene, cam);
+  };
+  resize(); requestAnimationFrame(loop);
+}
+
+refresh();
+try { (document.fonts ? document.fonts.ready : Promise.resolve()).then(hero); } catch (e) { console.warn(e); }
+}
+</script>
+</body>
+</html>

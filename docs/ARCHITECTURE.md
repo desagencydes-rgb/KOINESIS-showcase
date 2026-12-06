@@ -21,26 +21,26 @@ flowchart LR
   brain --> data
 ```
 
-`data.c` provides `nm_encode_concept`, which `brain.c` uses. `pipeline.c` is the glue: it sits between Aya's evolution and experiment code and the Lead's metrics code, without modifying either.
+`data.c` provides `nm_encode_concept`, which `brain.c` uses. `pipeline.c` is the glue: it sits between Aya's evolution and experiment code and Rayane's metrics code, without modifying either.
 
 ## Ownership and provenance
 
-Ownership follows the Final Integration Directive (KNS-ENG-DIR-01 v2.0, §3). The table records commit identities from the original development history. Those commits are not part of this showcase repository.
+Ownership follows the Final Integration Directive (KNS-ENG-DIR-01 v2.0, §3). Provenance is taken from `git log`.
 
-| File | Directive owner | Committed by | Status on `integration/lead` |
+| File | Directive owner | Committed by | Status on the integration branch |
 |---|---|---|---|
-| `include/neuromorph_contracts.h` | Lead (contract), team-ratified | aya815 | Unchanged. Includes both directive §4 declarations. |
+| `include/neuromorph_contracts.h` | Rayane (contract), team-ratified | aya815 | Unchanged. Includes both directive §4 declarations. |
 | `src/rng.c` | Aya | aya815 (`a9bbf7e`) | Unchanged. Tested (RNG-01/02). |
 | `src/evolution.c`, `evolution_internal.h` | Aya | aya815 (`a33b415`…`d4b4903`) | Unchanged. Tested with mocks and with the real modules. |
 | `src/experiment.c`, `experiment_internal.h` | Aya | aya815 (`ddcc2c0`, `6dc8039`, `18e72a3`) | Unchanged. Used by `pipeline.c`. |
 | `src/data.c` | Hiba | Hiba TOUJJINT (`57f4dc1`) | Unchanged. Tested (GAME-01/02, PART-01). |
 | `src/game.c` | Hiba | Hiba TOUJJINT (`f96961f`) | Unchanged. Its tests now link because `brain.c` exists. |
-| `src/brain.c`, `brain_internal.h` | Technical Lead | RAYANE EL HADI (C.S.F) (`e8e8f46`) | New. |
-| `src/metrics.c`, `metrics_internal.h` | Lead (MET-01); Aya to contribute MET-02 under review | RAYANE EL HADI (C.S.F) (`2ec0a38`) | New. MET-02 alignment was not in Aya's pushed work and was implemented here. |
-| `src/pipeline.c`, `src/demo.c`, `src/cli.c`, `Makefile` | Lead (cli/build), Aya+Lead (pipeline), Hiba (DEMO-01) | RAYANE EL HADI (C.S.F) (`e5ac5e7`) | New. |
+| `src/brain.c`, `brain_internal.h` | Rayane | Rayane (`e8e8f46`) | New. |
+| `src/metrics.c`, `metrics_internal.h` | Rayane (MET-01); Aya to contribute MET-02 under review | Rayane (`2ec0a38`) | New. MET-02 alignment was not in Aya's pushed work and was implemented here. |
+| `src/pipeline.c`, `src/demo.c`, `src/cli.c`, `Makefile` | Rayane (cli/build), Aya+Rayane (pipeline), Hiba (DEMO-01) | Rayane (`e5ac5e7`); GCC const-casts by aya815 (`5f38546`) | New. |
 | `tests/test_{rng,evolution,evolution_isolated,generation,experiment}.c` | Aya | aya815 | Unchanged. |
 | `tests/test_{data,partner,game}.c` | Hiba | Hiba TOUJJINT | Unchanged. |
-| `tests/test_{brain,metrics,pipeline}.c` | Lead | RAYANE EL HADI (C.S.F) | New. |
+| `tests/test_{brain,metrics,pipeline}.c` | Rayane | Rayane ; GCC const-casts in `test_metrics.c` by aya815 (`2eab725`) | New. |
 
 ## Public interface (frozen header)
 
@@ -50,7 +50,7 @@ Ownership follows the Final Integration Directive (KNS-ENG-DIR-01 v2.0, §3). Th
 | `nm_is_training_concept`, `nm_encode_concept` | Hiba | A concept is a training concept when colour ≠ shape. Encoding is 6-d one-hot (3 colour + 3 shape). |
 | `nm_sample_episode` | Hiba | 3 distinct candidates, one target. TRAIN uses training-only candidates; HELDOUT/ALL draw candidates from all nine. |
 | `nm_sample_partner` | Hiba | Restricted topology picks from the other 3 group members. Mixed picks from the other 7 agents. Never self; invalid input leaves state unchanged. |
-| `nm_sender_message`, `nm_receiver_score` | Lead | See [METHODS.md](METHODS.md). Invalid input gives symbol 4 / NAN (DECISIONS D-02). |
+| `nm_sender_message`, `nm_receiver_score` | Rayane | See [METHODS.md](METHODS.md). Invalid input gives symbol 4 / NAN (DECISIONS D-02). |
 | `nm_corrupt_message` | Hiba | With probability p per symbol, replace the symbol uniformly with one of the other three. |
 | `nm_play_game` | Hiba | Sender → channel → receiver argmax (ties go to the lowest index). Invalid input returns `{NM_CANDIDATES, false}`. |
 | `nm_copy_genome`, `nm_mutate_genome`, `nm_evolve_generation` | Aya | Per-gene mutation with p = 0.05, step U[−0.15, 0.15], clamped to ±3. Synchronous (1+2) selection; the parent wins ties. |
